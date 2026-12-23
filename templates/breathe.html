@@ -1,0 +1,1138 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta
+    name="description"
+    content="תרגילי נשימה, הרפיה ומיינדפולנס אינטראקטיביים מבית CareIL"
+  >
+
+  <title>רגע לנשום | CareIL</title>
+
+  <style>
+    :root {
+      --forest: #174b35;
+      --sage: #8fae7b;
+      --cream: #fbf5e9;
+      --paper: #fffaf0;
+      --ink: #24372d;
+      --muted: #617066;
+      --peach: #e8a27b;
+      --line: rgba(23, 75, 53, .14);
+      --shadow: 0 14px 36px rgba(46, 68, 52, .12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(
+          circle at 15% 5%,
+          rgba(204, 222, 184, .42),
+          transparent 29rem
+        ),
+        linear-gradient(
+          180deg,
+          #fffaf2 0%,
+          var(--cream) 100%
+        );
+
+      font-family:
+        Arial,
+        "Noto Sans Hebrew",
+        sans-serif;
+
+      line-height: 1.65;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    [hidden],
+    .is-hidden {
+      display: none !important;
+    }
+
+    /* נגישות */
+
+    .skip-link {
+      position: fixed;
+      z-index: 100;
+      top: .5rem;
+      right: .5rem;
+
+      padding: .6rem 1rem;
+
+      color: var(--forest);
+      background: #fff;
+      border-radius: 999px;
+
+      transform: translateY(-160%);
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    /* כותרת */
+
+    .hero {
+      padding:
+        clamp(3rem, 8vw, 6.5rem)
+        1.25rem
+        2.4rem;
+
+      text-align: center;
+    }
+
+    .eyebrow {
+      color: var(--forest);
+      font-weight: 800;
+      letter-spacing: .04em;
+    }
+
+    h1 {
+      margin: .25rem 0 .7rem;
+
+      color: var(--forest);
+      font-size: clamp(2.35rem, 7vw, 5rem);
+      line-height: 1.05;
+    }
+
+    .lead {
+      max-width: 690px;
+      margin: 0 auto;
+
+      color: var(--muted);
+      font-size: clamp(1rem, 2.4vw, 1.22rem);
+    }
+
+    .notice {
+      max-width: 760px;
+      margin: 1.45rem auto 0;
+      padding: .8rem 1rem;
+
+      color: var(--muted);
+      background: rgba(255, 255, 255, .58);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+
+      font-size: .92rem;
+    }
+
+    main {
+      width: min(1180px, calc(100% - 2rem));
+      margin: 0 auto;
+      padding-bottom: 5rem;
+    }
+
+    /* מסננים */
+
+    .filter-bar {
+      display: flex;
+      justify-content: center;
+      gap: .65rem;
+
+      margin: 0 0 2rem;
+      padding: .4rem;
+
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .filter-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-button {
+      flex: 0 0 auto;
+
+      min-height: 44px;
+      padding: .55rem 1.15rem;
+
+      color: var(--forest);
+      background: rgba(255, 255, 255, .72);
+      border: 1px solid rgba(23, 75, 53, .18);
+      border-radius: 999px;
+
+      font-weight: 700;
+      cursor: pointer;
+
+      transition:
+        color .2s ease,
+        background .2s ease,
+        transform .2s ease,
+        box-shadow .2s ease;
+    }
+
+    .filter-button:hover {
+      transform: translateY(-2px);
+    }
+
+    .filter-button:focus-visible {
+      outline: 3px solid rgba(23, 75, 53, .24);
+      outline-offset: 2px;
+    }
+
+    .filter-button[aria-pressed="true"] {
+      color: white;
+      background: var(--forest);
+      border-color: var(--forest);
+      box-shadow: 0 8px 20px rgba(23, 75, 53, .2);
+    }
+
+    /* גל של לילה */
+
+    .featured {
+      position: relative;
+      isolation: isolate;
+
+      min-height: 290px;
+      margin: 0 0 2rem;
+      overflow: hidden;
+
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+
+      color: #fff;
+      text-decoration: none;
+
+      background:
+        linear-gradient(
+          135deg,
+          #203b50 0%,
+          #5c7a89 53%,
+          #d8dfd9 100%
+        );
+
+      border: 1px solid rgba(23, 75, 53, .16);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+
+      transition:
+        transform .2s ease,
+        box-shadow .2s ease;
+    }
+
+    .featured:hover,
+    .featured:focus-visible {
+      transform: translateY(-5px);
+      box-shadow: 0 22px 48px rgba(46, 68, 52, .2);
+      outline: none;
+    }
+
+    .featured::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+
+      opacity: .72;
+
+      background-image:
+        radial-gradient(
+          circle,
+          #fff2b7 0 1.3px,
+          transparent 1.7px
+        );
+
+      background-size: 64px 58px;
+    }
+
+    .featured-copy {
+      position: relative;
+      z-index: 2;
+
+      padding: clamp(1.6rem, 5vw, 3.4rem);
+    }
+
+    .featured-kicker {
+      color: #ffe7bc;
+      font-weight: 800;
+    }
+
+    .featured h2 {
+      margin: .2rem 0 .55rem;
+
+      color: white;
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      line-height: 1.05;
+    }
+
+    .featured p {
+      max-width: 520px;
+      margin: 0 0 1.2rem;
+
+      color: rgba(255, 255, 255, .9);
+    }
+
+    .featured-button,
+    .card-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+
+      min-height: 44px;
+      padding: .55rem 1.15rem;
+
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    .featured-button {
+      color: var(--forest);
+      background: var(--cream);
+    }
+
+    .featured-visual {
+      position: relative;
+
+      min-height: 290px;
+      align-self: stretch;
+    }
+
+    .featured-moon {
+      position: absolute;
+      top: 51%;
+      left: 50%;
+
+      width: min(46vw, 230px);
+      aspect-ratio: 1;
+
+      background:
+        radial-gradient(
+          circle at 35% 31%,
+          #fff,
+          #fff2be 65%,
+          #ead699
+        );
+
+      border-radius: 50%;
+
+      box-shadow:
+        0 0 34px rgba(255, 239, 183, .8),
+        0 0 0 20px rgba(255, 255, 255, .06),
+        0 0 0 45px rgba(255, 255, 255, .035);
+
+      transform: translate(-50%, -50%);
+      animation: moon-breathe 12s ease-in-out infinite;
+    }
+
+    .featured-wave {
+      position: absolute;
+      z-index: 1;
+      left: -8%;
+      bottom: -24%;
+
+      width: 116%;
+      height: 58%;
+
+      background: rgba(246, 245, 232, .87);
+      border-radius: 50% 50% 0 0;
+
+      animation: wave-drift 9s ease-in-out infinite alternate;
+    }
+
+    @keyframes moon-breathe {
+      0%,
+      100% {
+        transform:
+          translate(-50%, -32%)
+          scale(.78);
+      }
+
+      33%,
+      50% {
+        transform:
+          translate(-50%, -65%)
+          scale(1);
+      }
+    }
+
+    @keyframes wave-drift {
+      to {
+        transform: translateX(5%);
+      }
+    }
+
+    /* כרטיסי תרגול */
+
+    .section-heading {
+      margin: 2.8rem 0 1.2rem;
+
+      color: var(--forest);
+      text-align: center;
+      font-size: clamp(1.65rem, 4vw, 2.4rem);
+    }
+
+    .experience-grid {
+      display: grid;
+      grid-template-columns:
+        repeat(
+          auto-fit,
+          minmax(min(100%, 250px), 1fr)
+        );
+
+      gap: 1.25rem;
+    }
+
+    .idea-card {
+      position: relative;
+
+      min-height: 330px;
+      overflow: hidden;
+      padding: 1.3rem;
+
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+
+      color: inherit;
+      text-decoration: none;
+
+      background: rgba(255, 255, 255, .84);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+
+      transition:
+        transform .2s ease,
+        box-shadow .2s ease;
+    }
+
+    .idea-card:hover,
+    .idea-card:focus-visible {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 44px rgba(46, 68, 52, .17);
+      outline: none;
+    }
+
+    .idea-card h3 {
+      position: relative;
+      z-index: 2;
+
+      margin: .3rem 0 .35rem;
+
+      color: var(--forest);
+      font-size: 1.35rem;
+      line-height: 1.25;
+    }
+
+    .idea-card p {
+      position: relative;
+      z-index: 2;
+
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .idea-label {
+      position: relative;
+      z-index: 2;
+
+      align-self: flex-start;
+
+      padding: .25rem .65rem;
+
+      color: var(--forest);
+      background: #edf3e8;
+      border-radius: 999px;
+
+      font-size: .82rem;
+      font-weight: 800;
+    }
+
+    .card-action {
+      position: relative;
+      z-index: 2;
+
+      align-self: flex-start;
+      margin-top: .9rem;
+
+      color: white;
+      background: var(--forest);
+
+      font-size: .9rem;
+    }
+
+    /* תמונות מקדימות */
+
+    .card-preview {
+      position: absolute;
+      inset: 0 0 48%;
+      overflow: hidden;
+      background: #edf2e9;
+    }
+
+    .card-preview img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transition: transform .45s ease;
+    }
+
+    .idea-card:hover .card-preview img,
+    .idea-card:focus-visible .card-preview img {
+      transform: scale(1.04);
+    }
+
+    .card-preview::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(
+          180deg,
+          transparent 38%,
+          rgba(255, 250, 240, .96) 100%
+        );
+      pointer-events: none;
+    }
+
+    /* הודעה כשאין תוצאות */
+
+    .empty-state {
+      margin: 2rem auto;
+      padding: 1.2rem;
+
+      color: var(--muted);
+      text-align: center;
+
+      background: rgba(255, 255, 255, .6);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+    }
+
+    /* תחתית */
+
+    .footer {
+      padding: 2rem 1rem 3rem;
+
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .footer a {
+      color: var(--forest);
+      font-weight: 700;
+    }
+
+    /* רספונסיביות */
+
+    @media (max-width: 700px) {
+      main {
+        width: min(100% - 1.2rem, 1180px);
+      }
+
+      .hero {
+        padding-top: 2.6rem;
+      }
+
+      .filter-bar {
+        justify-content: flex-start;
+        margin-inline: -.2rem;
+        padding-inline: .2rem;
+      }
+
+      .featured {
+        min-height: 470px;
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .featured-copy {
+        padding-bottom: 0;
+      }
+
+      .featured p {
+        margin-inline: auto;
+      }
+
+      .featured-visual {
+        min-height: 230px;
+      }
+
+      .featured-moon {
+        width: 170px;
+      }
+
+      .idea-card {
+        min-height: 315px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+
+      .featured-moon,
+      .featured-wave {
+        animation: none !important;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      .hero {
+        padding-top: 1rem;
+      }
+
+      .filter-bar {
+        display: none;
+      }
+
+      .experience-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .idea-card,
+      .featured {
+        break-inside: avoid;
+        box-shadow: none;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/public-fonts.css') }}?v=2">
+  <style>
+    /* Use the shared CareIL typography in this exercise catalogue. */
+    html[lang="he"] body .lead {
+      font-size: clamp(1rem, 1.5vw, 1.125rem) !important;
+    }
+    html[lang="he"] body .featured h2 {
+      font-size: clamp(1.75rem, 3vw, 2.5rem) !important;
+    }
+    html[lang="he"] body .section-heading {
+      font-size: clamp(1.65rem, 2.8vw, 2.35rem) !important;
+    }
+    html[lang="he"] body .idea-card h3 {
+      font-size: 1.25rem !important;
+    }
+    html[lang="he"] body .idea-card p {
+      font-size: 1rem !important;
+    }
+    html[lang="he"] body .filter-button,
+    html[lang="he"] body .featured-button {
+      font-size: 15px !important;
+    }
+    @media (max-width: 700px) {
+      html[lang="he"] body .featured h2 { font-size: 1.9rem !important; }
+      html[lang="he"] body .section-heading { font-size: 1.75rem !important; }
+      html[lang="he"] body .idea-card h3 { font-size: 1.2rem !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#exercises">
+    דלגו לתרגילים
+  </a>
+
+  <header class="hero">
+    <div class="eyebrow">CareIL מציגה</div>
+
+    <h1>רגע לנשום</h1>
+
+    <p class="lead">
+      תרגילי נשימה, קרקוע והרפיה קצרים שאפשר לתרגל
+      בבית, בכיתה, בקליניקה או בכל רגע שבו רוצים
+      לעצור ולהתארגן מחדש.
+    </p>
+
+    <p class="notice">
+      בחרו תרגיל שמתאים לכם עכשיו. תרגלו בעדינות וללא
+      מאמץ; אם מופיעים סחרחורת או חוסר נוחות, חזרו
+      לנשימה רגילה.
+    </p>
+  </header>
+
+  <main id="exercises">
+    <nav class="filter-bar" aria-label="סינון תרגילים">
+      <button
+        class="filter-button"
+        type="button"
+        data-filter="all"
+        aria-pressed="true"
+      >
+        כל התרגילים
+      </button>
+
+      <button
+        class="filter-button"
+        type="button"
+        data-filter="minute"
+        aria-pressed="false"
+      >
+        יש לי רק דקה
+      </button>
+
+      <button
+        class="filter-button"
+        type="button"
+        data-filter="sleep"
+        aria-pressed="false"
+      >
+        רגע לפני השינה
+      </button>
+
+      <button
+        class="filter-button"
+        type="button"
+        data-filter="body"
+        aria-pressed="false"
+      >
+        רוגע בגוף
+      </button>
+
+      <button
+  class="filter-button"
+  type="button"
+  data-filter="self"
+  aria-pressed="false"
+>
+  רגע לעצמי
+</button>
+
+    </nav>
+
+    <!-- גל של לילה -->
+
+    <a
+      class="featured filter-item"
+      data-category="sleep"
+      href="{{ url_for('night_wave') }}"
+      aria-label="פתיחת התרגול המונפש גל של לילה"
+    >
+      <div class="featured-copy">
+        <div class="featured-kicker">
+          תרגול מונפש לפני השינה
+        </div>
+
+        <h2>גל של לילה</h2>
+
+        <p>
+          הירח עולה בשאיפה, שוהה לרגע ויורד בנשיפה.
+          בחרו תרגול של דקה או שלוש דקות ותנו לקצב
+          להוביל.
+        </p>
+
+        <span class="featured-button">
+          מתחילים לתרגל
+        </span>
+      </div>
+
+      <div class="featured-visual" aria-hidden="true">
+        <div class="featured-moon"></div>
+        <div class="featured-wave"></div>
+      </div>
+    </a>
+
+    <h2 class="section-heading">
+      תרגולים אינטראקטיביים
+    </h2>
+
+    <section
+      class="experience-grid"
+      aria-label="תרגולי נשימה והרפיה אינטראקטיביים"
+    >
+      <!-- מסע של רוגע בגוף -->
+
+      <a
+        class="idea-card filter-item"
+        data-category="body sleep"
+        href="{{ url_for('body_journey') }}"
+        aria-label="פתיחת מסע של רוגע בגוף"
+      >
+        <div class="card-preview" aria-hidden="true">
+          <img src="{{ url_for('static', filename='img/body-relaxation.webp') }}" alt="" loading="lazy" width="600" height="360">
+        </div>
+
+        <span class="idea-label">
+          הרפיית גוף
+        </span>
+
+        <h3>מסע של רוגע בגוף</h3>
+
+        <p>
+          אור חמים עובר בין אזורי הגוף ומזמין בכל פעם
+          אזור אחר להתרכך מעט.
+        </p>
+
+        <span class="card-action">
+          מתחילים לתרגל
+        </span>
+      </a>
+
+      <!-- החדר נרגע -->
+
+      <a
+        class="idea-card filter-item"
+        data-category="sleep"
+        href="{{ url_for('dim_room') }}"
+        aria-label="פתיחת התרגיל החדר נרגע"
+      >
+        <div class="card-preview" aria-hidden="true">
+          <img src="{{ url_for('static', filename='img/dim-room-preview.webp') }}" alt="" loading="lazy" width="600" height="360">
+        </div>
+
+        <span class="idea-label">
+          רגע לפני השינה
+        </span>
+
+        <h3>החדר נרגע</h3>
+
+        <p>
+          בכל נשיפה האור נחלש, הווילון נסגר,
+          הכוכבים מופיעים והחדר נעשה שקט יותר.
+        </p>
+
+        <span class="card-action">
+          מתחילים לתרגל
+        </span>
+      </a>
+
+      <!-- נשימה עם הכוכבים -->
+
+      <a
+        class="idea-card filter-item"
+        data-category="sleep"
+        href="{{ url_for('star_breathing') }}"
+        aria-label="פתיחת התרגיל נשימה עם הכוכבים"
+      >
+        <div class="card-preview" aria-hidden="true">
+          <img src="{{ url_for('static', filename='img/star-breathing-preview.webp') }}" alt="" loading="lazy" width="600" height="360">
+        </div>
+
+        <span class="idea-label">
+          נשימה מונחית
+        </span>
+
+        <h3>נשימה עם הכוכבים</h3>
+
+        <p>
+          בכל שאיפה כוכב מאיר, ובכל נשיפה ארוכה
+          האור שלו נחלש עד שהלילה נעשה שקט.
+        </p>
+
+        <span class="card-action">
+          מתחילים לתרגל
+        </span>
+      </a>
+
+      <!-- נקודה אחת שקטה -->
+
+      <a
+        class="idea-card filter-item"
+        data-category="minute"
+        href="{{ url_for('quiet_point') }}"
+        aria-label="פתיחת התרגיל נקודה אחת שקטה"
+      >
+        <div class="card-preview" aria-hidden="true">
+          <img src="{{ url_for('static', filename='img/quiet-point-preview.webp') }}" alt="" loading="lazy" width="600" height="360">
+        </div>
+
+        <span class="idea-label">
+          יש לי רק דקה
+        </span>
+
+        <h3>נקודה אחת שקטה</h3>
+
+        <p>
+          מוצאים נקודה שכמעט אינה זזה ומביטים בה
+          במשך שלוש נשימות.
+        </p>
+
+        <span class="card-action">
+          מתחילים
+        </span>
+      </a>
+
+      <!-- שלושה דברים כאן -->
+
+      <a
+        class="idea-card filter-item"
+        data-category="minute"
+        href="{{ url_for('three_things_here') }}"
+        aria-label="פתיחת התרגיל שלושה דברים כאן"
+      >
+        <div class="card-preview" aria-hidden="true">
+          <img src="{{ url_for('static', filename='img/three-things-preview.webp') }}" alt="" loading="lazy" width="600" height="360">
+        </div>
+
+        <span class="idea-label">
+          יש לי רק דקה
+        </span>
+
+        <h3>שלושה דברים כאן</h3>
+
+        <p>
+          רואים דבר אחד, מרגישים נקודת מגע אחת
+          ומקשיבים לצליל אחד.
+        </p>
+
+        <span class="card-action">
+          מתחילים
+        </span>
+      </a>
+
+      <!-- מילה לנשימה -->
+
+      <a
+        class="idea-card filter-item"
+        data-category="minute"
+        href="{{ url_for('breathing_word') }}"
+        aria-label="פתיחת התרגיל מילה לנשימה"
+      >
+        <div class="card-preview" aria-hidden="true">
+          <img src="{{ url_for('static', filename='img/breathing-word-preview.webp') }}" alt="" loading="lazy" width="600" height="360">
+        </div>
+
+        <span class="idea-label">
+          יש לי רק דקה
+        </span>
+
+        <h3>מילה לנשימה</h3>
+
+        <p>
+          בוחרים מילה, ובכל נשימה מאפשרים לה
+          להתקרב, להתרחב ולמלא את המסך.
+        </p>
+
+        <span class="card-action">
+          מתחילים
+        </span>
+      </a>
+
+      <!-- קו הנשימה -->
+
+      <a
+        class="idea-card filter-item"
+        data-category="minute"
+        href="{{ url_for('breath_line') }}"
+        aria-label="פתיחת התרגיל קו הנשימה"
+      >
+        <div class="card-preview" aria-hidden="true">
+          <img src="{{ url_for('static', filename='img/breath-line-preview.webp') }}" alt="" loading="lazy" width="600" height="360">
+        </div>
+
+        <span class="idea-label">
+          יש לי רק דקה
+        </span>
+
+        <h3>קו הנשימה</h3>
+
+        <p>
+          נקודת אור נעה לאורך קו ומנחה שאיפה,
+          שהייה, נשיפה ומנוחה.
+        </p>
+
+        <span class="card-action">
+          מתחילים
+        </span>
+      </a>
+
+
+      <!-- כאן ועכשיו -->
+
+<a
+  class="idea-card filter-item"
+  data-category="self"
+  href="{{ url_for('here_and_now') }}"
+  aria-label="פתיחת התרגיל כאן ועכשיו"
+>
+  <div class="card-preview" aria-hidden="true">
+    <img
+      src="{{ url_for('static', filename='img/here-and-now-preview.webp') }}"
+      alt=""
+      loading="lazy"
+      width="600"
+      height="360"
+    >
+  </div>
+
+  <span class="idea-label">
+    רגע לעצמי
+  </span>
+
+  <h3>כאן ועכשיו</h3>
+
+  <p>
+    ארבעה צעדים של התבוננות, הקשבה, מגע ומודעות לגוף,
+    המזמינים לחזור לכאן ועכשיו.
+  </p>
+
+  <span class="card-action">
+    מתחילים לתרגל
+  </span>
+</a>
+
+<!-- עננים חולפים -->
+
+<a
+  class="idea-card filter-item"
+  data-category="self"
+  href="{{ url_for('passing_clouds') }}"
+  aria-label="פתיחת התרגיל עננים חולפים"
+>
+  <div class="card-preview" aria-hidden="true">
+    <img
+      src="{{ url_for('static', filename='img/passing-clouds-preview.webp') }}"
+      alt=""
+      loading="lazy"
+      width="600"
+      height="360"
+    >
+  </div>
+
+  <span class="idea-label">
+    רגע לעצמי
+  </span>
+
+  <h3>עננים חולפים</h3>
+
+  <p>
+    בוחרים או כותבים מחשבה, מתבוננים בה על ענן
+    ומאפשרים לה לחלוף בקצב שלה.
+  </p>
+
+  <span class="card-action">
+    מתחילים לתרגל
+  </span>
+</a>
+
+
+    </section>
+
+    <p
+      class="empty-state"
+      id="emptyState"
+      hidden
+    >
+      עדיין אין תרגילים בקטגוריה הזו.
+    </p>
+  </main>
+
+  <footer class="footer">
+    תרגילי הנשימה של
+    <a href="https://careil.net/">
+      CareIL
+    </a>
+  </footer>
+
+  <script>
+    (() => {
+      const buttons =
+        [...document.querySelectorAll("[data-filter]")];
+
+      const exercises =
+        [...document.querySelectorAll(".filter-item")];
+
+      const sectionHeading =
+        document.querySelector(".section-heading");
+
+      const emptyState =
+        document.getElementById("emptyState");
+
+      function applyFilter(selected) {
+        let visibleCount = 0;
+
+        buttons.forEach(button => {
+          button.setAttribute(
+            "aria-pressed",
+            String(button.dataset.filter === selected)
+          );
+        });
+
+        exercises.forEach(exercise => {
+          const categories =
+            (exercise.dataset.category || "")
+              .split(/\s+/)
+              .filter(Boolean);
+
+          const visible =
+            selected === "all" ||
+            categories.includes(selected);
+
+          exercise.classList.toggle(
+            "is-hidden",
+            !visible
+          );
+
+          if (visible) {
+            visibleCount += 1;
+          }
+        });
+
+        emptyState.hidden = visibleCount > 0;
+
+        if (sectionHeading) {
+            const titles = {
+              all: "תרגולים אינטראקטיביים",
+              self: "רגע לעצמי",
+              minute: "תרגילים כשיש לי רק דקה",
+              sleep: "תרגילים לרגע לפני השינה",
+              body: "תרגילים לרוגע בגוף"
+            };
+
+          sectionHeading.textContent =
+            titles[selected] ||
+            "תרגולים אינטראקטיביים";
+        }
+
+        const url = new URL(window.location.href);
+
+        if (selected === "all") {
+          url.searchParams.delete("filter");
+        } else {
+          url.searchParams.set("filter", selected);
+        }
+
+        window.history.replaceState(
+          {},
+          "",
+          url
+        );
+      }
+
+      buttons.forEach(button => {
+        button.addEventListener("click", () => {
+          applyFilter(button.dataset.filter);
+        });
+      });
+
+      const initialFilter =
+        new URLSearchParams(window.location.search)
+          .get("filter");
+
+      const validFilters =
+        buttons.map(button => button.dataset.filter);
+
+      applyFilter(
+        validFilters.includes(initialFilter)
+          ? initialFilter
+          : "all"
+      );
+    })();
+  </script>
+</body>
+</html>

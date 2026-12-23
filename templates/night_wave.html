@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#173c35">
+  <meta name="description" content="גל של לילה - תרגול נשימה מונחה מבית CareIL">
+  <link
+  rel="stylesheet"
+  href="{{ url_for('static', filename='css/breathe-common.css') }}"
+>
+  <title>גל של לילה | CareIL</title>
+  <style>
+    :root {
+      --forest: #164b36;
+      --forest-dark: #10372c;
+      --peach: #e8a47e;
+      --cream: #fff9ef;
+      --ink: #173c32;
+      --muted: #657269;
+      --night-1: #273f56;
+      --night-2: #7794a2;
+      --night-3: #d7dfda;
+      --moon: #fff4c9;
+      --shadow: 0 22px 55px rgba(31, 55, 49, .18);
+    }
+    * { box-sizing: border-box; }
+    html { min-width: 320px; background: #e9eee8; }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 50% -15%, rgba(255,255,255,.95), transparent 42rem),
+        linear-gradient(180deg, #fffaf2, #f5efe3);
+      font-family: Arial, "Noto Sans Hebrew", sans-serif;
+      line-height: 1.5;
+    }
+    button, a { font: inherit; }
+    button { -webkit-tap-highlight-color: transparent; }
+    .page { width: min(100%, 1180px); margin: auto; min-height: 100svh; overflow: hidden; background: rgba(255,250,241,.88); }
+    .topbar {
+      min-height: 72px; padding: 12px clamp(18px, 4vw, 44px);
+      display: grid; grid-template-columns: 48px 1fr 48px; align-items: center;
+      position: relative; z-index: 5;
+    }
+    .icon-button {
+      width: 44px; height: 44px; border: 0; border-radius: 50%;
+      display: grid; place-items: center; color: var(--forest); background: transparent;
+      cursor: pointer; transition: background .2s ease, transform .2s ease;
+    }
+    .icon-button:hover, .icon-button:focus-visible { background: rgba(22,75,54,.09); outline: none; }
+    .icon-button:active { transform: scale(.94); }
+    .brand { text-align: center; color: var(--forest); font-family: Georgia, serif; font-size: clamp(1.9rem, 5vw, 2.6rem); line-height: 1; }
+    .brand-mark { display: block; margin: 0 auto 2px; width: 34px; height: 19px; position: relative; }
+    .brand-mark::before, .brand-mark::after { content: ""; position: absolute; bottom: 0; width: 16px; height: 17px; border: 2px solid var(--peach); border-radius: 100% 0 100% 0; }
+    .brand-mark::before { right: 8px; transform: rotate(-45deg); }
+    .brand-mark::after { left: 2px; transform: rotate(18deg); border-color: #86a88e; }
+    .hero { padding: 10px 22px 24px; text-align: center; }
+    .hero h1 { margin: 0; font-size: clamp(2.2rem, 8vw, 4.7rem); line-height: 1.1; color: var(--forest); }
+    .hero p { margin: .45rem auto 0; max-width: 650px; color: var(--muted); font-size: clamp(1rem, 3vw, 1.3rem); }
+
+    .practice-shell { padding: 0 clamp(12px, 3vw, 28px) 30px; }
+    .practice-card {
+      position: relative; min-height: clamp(610px, 78svh, 760px); overflow: hidden;
+      border: 1px solid rgba(20,66,51,.14); border-radius: clamp(24px, 4vw, 38px);
+      background: linear-gradient(180deg, var(--night-1), #59798a 48%, #d9e2dd 100%);
+      box-shadow: var(--shadow); isolation: isolate;
+    }
+    .sky-glow { position: absolute; inset: 0; background: radial-gradient(circle at 50% 35%, rgba(255,244,201,.16), transparent 35%); }
+    .stars { position: absolute; inset: 0 0 40%; opacity: .82; background-image: radial-gradient(circle, #fff4c8 0 1.4px, transparent 1.8px); background-size: 72px 63px; animation: twinkle 3.6s ease-in-out infinite alternate; }
+    .star { position: absolute; color: #ffe9a4; font-size: clamp(16px, 3vw, 28px); filter: drop-shadow(0 0 7px rgba(255,234,168,.8)); animation: twinkle 2.8s ease-in-out infinite alternate; }
+    .star.s1 { top: 15%; left: 13%; }.star.s2 { top: 24%; right: 13%; animation-delay: .7s; }.star.s3 { top: 10%; right: 30%; animation-delay: 1.2s; }
+    .phase-title { position: absolute; z-index: 4; top: 24px; width: 100%; text-align: center; color: rgba(255,255,255,.9); font-size: clamp(.95rem, 2.6vw, 1.15rem); letter-spacing: .02em; }
+    .moon-wrap {
+      position: absolute; z-index: 2; left: 50%; top: 46%; width: clamp(190px, 48vw, 330px); aspect-ratio: 1;
+      transform: translate(-50%, -38%) translateY(var(--moon-y, 58px)) scale(var(--moon-scale, .76));
+      will-change: transform;
+    }
+    .moon {
+      width: 100%; height: 100%; border-radius: 50%; display: grid; place-items: center;
+      background:
+        radial-gradient(circle at 34% 32%, rgba(255,255,255,.92), transparent 13%),
+        radial-gradient(circle at 62% 69%, rgba(212,190,132,.15), transparent 18%),
+        radial-gradient(circle, #fff9dc, var(--moon));
+      box-shadow: 0 0 22px rgba(255,244,201,.85), 0 0 75px rgba(255,240,184,.52), 0 0 0 18px rgba(255,255,255,.055), 0 0 0 42px rgba(255,255,255,.035);
+    }
+    .phase-copy { text-align: center; color: var(--forest-dark); text-shadow: 0 1px rgba(255,255,255,.45); }
+    .phase-copy strong { display: block; font-size: clamp(1.55rem, 5vw, 2.35rem); line-height: 1.1; }
+    .phase-copy span { display: block; margin-top: .35rem; font-size: clamp(.88rem, 2.6vw, 1.05rem); }
+    .ocean { position: absolute; z-index: 3; inset: auto 0 0; height: 44%; overflow: hidden; pointer-events: none; }
+    .wave-track { position: absolute; left: 0; width: 200%; height: 100%; will-change: transform; }
+    .wave-track svg { display: block; width: 100%; height: 100%; }
+    .wave-back { bottom: 13%; color: rgba(147,178,184,.68); animation: wave-flow 15s linear infinite; }
+    .wave-middle { bottom: 2%; color: rgba(204,219,216,.9); animation: wave-flow-reverse 20s linear infinite; }
+    .wave-front { bottom: -12%; color: rgba(250,247,236,.98); animation: wave-flow 26s linear infinite; }
+    .controls {
+      position: absolute; z-index: 6; inset-inline: clamp(14px, 4vw, 34px); bottom: clamp(18px, 3vw, 28px);
+      display: grid; gap: 14px;
+    }
+    .phase-status { text-align: center; min-height: 52px; color: var(--forest); }
+    .phase-status strong { display: block; font-size: clamp(1.45rem, 4vw, 2rem); }
+    .phase-status span { font-size: .93rem; color: #4f675d; }
+    .duration { display: flex; justify-content: center; gap: 8px; }
+    .duration button {
+      min-width: 105px; min-height: 42px; border-radius: 999px; cursor: pointer;
+      border: 1px solid rgba(20,67,50,.22); color: var(--forest); background: rgba(255,252,243,.78);
+    }
+    .duration button[aria-pressed="true"] { color: #fff; border-color: var(--forest); background: var(--forest); box-shadow: 0 7px 20px rgba(17,65,47,.22); }
+    .action-row { display: grid; grid-template-columns: 1fr minmax(180px, 320px) 1fr; align-items: center; gap: 12px; direction: ltr; }
+    .time, .sound { color: var(--forest); font-weight: 700; font-variant-numeric: tabular-nums; direction: rtl; }
+    .sound { justify-self: start; border: 0; background: transparent; cursor: pointer; }
+    .time { justify-self: end; }
+    .start {
+      min-height: 58px; border: 0; border-radius: 999px; color: white; cursor: pointer;
+      background: linear-gradient(180deg, #246b4c, var(--forest)); font-weight: 800; font-size: clamp(1.1rem, 3vw, 1.35rem);
+      box-shadow: 0 11px 25px rgba(19,73,52,.27); transition: transform .2s ease;
+    }
+    .start:active { transform: scale(.98); }
+    .guide { padding: 26px clamp(22px, 5vw, 58px) 44px; text-align: center; }
+    .guide h2 { margin: 0 0 .6rem; color: var(--forest); font-size: clamp(1.45rem, 4vw, 2rem); }
+    .guide p { max-width: 720px; margin: auto; color: var(--muted); }
+    .guide-list { margin: 1.4rem auto 0; padding: 0; max-width: 850px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; list-style: none; }
+    .guide-list li { padding: 16px; border: 1px solid rgba(21,72,53,.12); border-radius: 18px; background: rgba(255,255,255,.62); }
+    .guide-list b { display: block; color: var(--forest); }
+    @keyframes wave-flow { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    @keyframes wave-flow-reverse { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+    @keyframes twinkle { from { opacity: .45; } to { opacity: .95; } }
+    @media (max-width: 660px) {
+      .page { width: 100%; }
+      .topbar { min-height: 64px; padding-inline: 12px; }
+      .practice-card { min-height: min(690px, calc(100svh - 130px)); border-radius: 26px; }
+      .hero { padding-top: 4px; }
+      .action-row { grid-template-columns: auto 1fr auto; gap: 8px; }
+      .start { min-width: 0; }
+      .sound { font-size: 0; }
+      .sound .sound-icon { font-size: 1.25rem; }
+      .guide-list { grid-template-columns: 1fr; }
+    }
+    @media (min-width: 900px) {
+      .page { margin-block: 28px; min-height: auto; border-radius: 36px; box-shadow: 0 30px 90px rgba(42,61,55,.17); }
+      .practice-shell { max-width: 900px; margin: auto; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .stars, .star, .wave-track { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <a
+  class="exercise-back"
+  href="{{ url_for('breathe') }}"
+  aria-label="חזרה לכל התרגילים"
+>
+  <span class="exercise-back__arrow" aria-hidden="true">←</span>
+  <span class="exercise-back__text">חזרה לכל התרגילים</span>
+</a>
+  <main class="page">
+    <nav class="topbar" aria-label="ניווט">
+      <button class="icon-button" type="button" aria-label="תפריט"><span aria-hidden="true">☰</span></button>
+      <div class="brand"><i class="brand-mark" aria-hidden="true"></i>CareIL</div>
+      <a class="icon-button" href="/breathe" aria-label="חזרה לכל התרגילים"><span aria-hidden="true">‹</span></a>
+    </nav>
+
+    <header class="hero">
+      <h1>גל של לילה</h1>
+      <p>נרגיע את הגוף ונכין אותו למנוחה, נשימה אחר נשימה</p>
+    </header>
+
+    <section class="practice-shell" aria-labelledby="practice-heading">
+      <div class="practice-card">
+        <div class="sky-glow"></div><div class="stars"></div>
+        <span class="star s1">✦</span><span class="star s2">✧</span><span class="star s3">✦</span>
+        <div class="phase-title" id="practice-heading">עקבו בעיניים אחרי הירח</div>
+
+        <div class="moon-wrap" id="moon" aria-hidden="true">
+          <div class="moon"><div class="phase-copy"><strong id="moonText">מוכנים?</strong><span id="moonHint">בחרו זמן והתחילו</span></div></div>
+        </div>
+        <div class="ocean" aria-hidden="true">
+          <div class="wave-track wave-back"><svg viewBox="0 0 1200 260" preserveAspectRatio="none"><path fill="currentColor" d="M0 78 C100 22 200 134 300 78 S500 22 600 78 S800 134 900 78 S1100 22 1200 78 V260 H0Z"/></svg></div>
+          <div class="wave-track wave-middle"><svg viewBox="0 0 1200 260" preserveAspectRatio="none"><path fill="currentColor" d="M0 92 C120 152 180 30 300 92 S480 152 600 92 S780 30 900 92 S1080 152 1200 92 V260 H0Z"/></svg></div>
+          <div class="wave-track wave-front"><svg viewBox="0 0 1200 260" preserveAspectRatio="none"><path fill="currentColor" d="M0 72 C95 20 205 124 300 72 S505 20 600 72 S805 124 900 72 S1105 20 1200 72 V260 H0Z"/></svg></div>
+        </div>
+
+        <div class="controls">
+          <div class="phase-status" aria-live="polite"><strong id="phaseText">רגע של שקט</strong><span id="phaseHint">הירח ינחה את קצב הנשימה</span></div>
+          <div class="duration" aria-label="בחירת משך התרגול">
+            <button type="button" data-seconds="60" aria-pressed="true">דקה</button>
+            <button type="button" data-seconds="180" aria-pressed="false">3 דקות</button>
+          </div>
+          <div class="action-row">
+            <button class="sound" id="soundButton" type="button" aria-pressed="true"><span class="sound-icon" aria-hidden="true">🔊</span> צליל עדין</button>
+            <button class="start" id="startButton" type="button">מתחילים</button>
+            <div class="time" id="timer" aria-label="זמן שנותר">1:00</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="guide">
+      <h2>איך הגל מנחה אותי?</h2>
+      <p>אין צורך להכריח את הנשימה. אפשר רק להביט בתנועה ולתת לגוף למצוא קצב נעים.</p>
+      <ol class="guide-list">
+        <li><b>שואפים</b>הירח גדל ועולה בעדינות</li>
+        <li><b>שוהים</b>הירח נשאר במקום לרגע קצר</li>
+        <li><b>נושפים</b>הירח קטן ויורד לאט</li>
+      </ol>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      const moon = document.getElementById('moon');
+      const moonText = document.getElementById('moonText');
+      const moonHint = document.getElementById('moonHint');
+      const phaseText = document.getElementById('phaseText');
+      const phaseHint = document.getElementById('phaseHint');
+      const timer = document.getElementById('timer');
+      const startButton = document.getElementById('startButton');
+      const soundButton = document.getElementById('soundButton');
+      const durationButtons = [...document.querySelectorAll('[data-seconds]')];
+      const phases = [
+        { name: 'שואפים', hint: 'הירח גדל ועולה', seconds: 4, fromY: 58, toY: -34, fromScale: .76, toScale: 1 },
+        { name: 'שוהים', hint: 'נשארים ברכות', seconds: 2, fromY: -34, toY: -34, fromScale: 1, toScale: 1 },
+        { name: 'נושפים', hint: 'הירח קטן ויורד', seconds: 6, fromY: -34, toY: 58, fromScale: 1, toScale: .76 }
+      ];
+      let duration = 60, remaining = duration, running = false, paused = false;
+      let startedAt = 0, pausedAt = 0, phaseOrigin = 0, raf = 0, soundOn = true;
+
+      function formatTime(value) {
+        const s = Math.max(0, Math.ceil(value));
+        return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+      }
+      function ease(t) { return t < .5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2) / 2; }
+      function setPhase(phase, progress) {
+        const p = ease(Math.min(1, Math.max(0, progress)));
+        const y = phase.fromY + (phase.toY - phase.fromY) * p;
+        const scale = phase.fromScale + (phase.toScale - phase.fromScale) * p;
+        moon.style.setProperty('--moon-y', `${y}px`);
+        moon.style.setProperty('--moon-scale', scale.toFixed(3));
+        if (phaseText.textContent !== phase.name) {
+          phaseText.textContent = phase.name; phaseHint.textContent = phase.hint;
+          moonText.textContent = phase.name; moonHint.textContent = phase.hint;
+        }
+      }
+      function frame(now) {
+        if (!running || paused) return;
+        const elapsed = (now - startedAt) / 1000;
+        remaining = duration - elapsed;
+        timer.textContent = formatTime(remaining);
+        if (remaining <= 0) { finish(); return; }
+
+        let cycle = ((now - phaseOrigin) / 1000) % 12;
+        let phase = phases[0];
+        for (const candidate of phases) {
+          if (cycle < candidate.seconds) { phase = candidate; break; }
+          cycle -= candidate.seconds;
+        }
+        setPhase(phase, cycle / phase.seconds);
+        raf = requestAnimationFrame(frame);
+      }
+      function begin() {
+        running = true; paused = false; remaining = duration;
+        startedAt = performance.now(); phaseOrigin = startedAt;
+        startButton.textContent = 'השהיה';
+        raf = requestAnimationFrame(frame);
+      }
+      function finish() {
+        running = false; paused = false; cancelAnimationFrame(raf);
+        timer.textContent = '0:00'; phaseText.textContent = 'סיימנו'; phaseHint.textContent = 'קחו את השקט איתכם';
+        moonText.textContent = 'לילה שקט'; moonHint.textContent = 'נשימה נעימה'; startButton.textContent = 'מתחילים שוב';
+        moon.style.setProperty('--moon-y', '-12px'); moon.style.setProperty('--moon-scale', '.9');
+      }
+      startButton.addEventListener('click', () => {
+        if (!running) { begin(); return; }
+        if (!paused) {
+          paused = true; pausedAt = performance.now(); cancelAnimationFrame(raf); startButton.textContent = 'ממשיכים';
+        } else {
+          const gap = performance.now() - pausedAt; startedAt += gap; phaseOrigin += gap;
+          paused = false; startButton.textContent = 'השהיה'; raf = requestAnimationFrame(frame);
+        }
+      });
+      durationButtons.forEach(button => button.addEventListener('click', () => {
+        duration = Number(button.dataset.seconds); remaining = duration;
+        durationButtons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+        timer.textContent = formatTime(duration);
+        if (running) begin();
+      }));
+      soundButton.addEventListener('click', () => {
+        soundOn = !soundOn; soundButton.setAttribute('aria-pressed', String(soundOn));
+        soundButton.querySelector('.sound-icon').textContent = soundOn ? '🔊' : '🔇';
+      });
+    })();
+  </script>
+</body>
+</html>

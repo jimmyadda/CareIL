@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>טיפול הורה–ילד | CareIL</title>
+  <meta name="description" content="טיפול הורה–ילד עם קארין עדה, מטפלת רגשית באמצעות אומנויות (M.A). מרחב טיפולי לחיזוק הקשר, הביטחון וההבנה ההדדית.">
+  <link rel="canonical" href="https://www.careil.net/parent-child-therapy">
+  <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}?v=1">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}?v=2">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/public-fonts.css') }}?v=2">
+  <style>
+    :root {
+      --therapy-forest: #174b35;
+      --therapy-cream: #fcf8ee;
+      --therapy-paper: #fffdf8;
+      --therapy-mint: #edf5ec;
+      --therapy-peach: #fbeee3;
+      --therapy-ink: #34443b;
+      --therapy-muted: #647167;
+      --therapy-line: rgba(23,75,53,.15);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--careil-public-font, "Heebo", Arial, sans-serif); background: var(--therapy-cream); color: var(--therapy-ink); }
+    .site-header { position: sticky; z-index: 50; top: 0; border-bottom: 1px solid var(--therapy-line); background: rgba(255,253,248,.96); }
+    .nav-wrap { width: min(1240px, calc(100% - 40px)); min-height: 76px; margin-inline: auto; display: flex; align-items: center; gap: 34px; }
+    .brand { display: inline-flex; align-items: center; gap: 9px; color: var(--therapy-forest); font-size: 1.4rem; text-decoration: none; white-space: nowrap; }
+    .brand-mark { color: #e4aa85; }
+    .desktop-nav { display: flex; align-items: center; gap: 30px; margin-inline: auto; }
+    .desktop-nav a { color: #40534a; font-weight: 500; text-decoration: none; }
+    .nav-button { padding: 9px 19px; border-radius: 999px; background: #e5f2eb; border: 1px solid var(--therapy-line); color: var(--therapy-forest); text-decoration: none; white-space: nowrap; }
+    .site-footer { padding: 42px 24px; text-align: center; background: #f8efdf; color: var(--therapy-muted); }
+    .site-footer p { margin: 6px 0; }
+    .footer-brand { margin-bottom: 10px; }
+    .skip-link { position: fixed; top: 12px; right: 12px; z-index: 100; transform: translateY(-180%); padding: 10px 18px; border-radius: 999px; background: white; color: var(--therapy-forest); }
+    .skip-link:focus { transform: translateY(0); }
+    .therapy-page { overflow: clip; }
+    .therapy-page :focus-visible, .site-header :focus-visible { outline: 2px solid #38714e; outline-offset: 4px; }
+    .therapy-wrap { width: min(1120px, calc(100% - 64px)); margin-inline: auto; }
+    .therapy-page h1, .therapy-page h2 { color: var(--therapy-forest); line-height: 1.25; letter-spacing: -.015em; font-weight: 400; margin: 0 0 22px; }
+    html[lang="he"] body .therapy-page h1 { font-size: clamp(2rem, 4.2vw, 3.5rem) !important; }
+    html[lang="he"] body .therapy-page h2 { font-size: clamp(1.75rem, 3vw, 2.55rem) !important; }
+    .therapy-page p { margin: 0 0 18px; line-height: 1.85; color: var(--therapy-muted); }
+    .therapy-page p:last-child { margin-bottom: 0; }
+    .therapy-hero { position: relative; isolation: isolate; background: var(--therapy-cream); padding-block: clamp(50px, 7vw, 100px); }
+    .therapy-hero::before { content: ""; position: absolute; z-index: -1; top: -170px; left: -100px; width: min(59vw, 670px); height: 520px; border-radius: 42% 58% 61% 39%; background: #e3eee3; transform: rotate(-11deg); }
+    .therapy-hero-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(36px, 6vw, 85px); align-items: center; }
+    .therapy-hero-copy { text-align: right; }
+    .therapy-page .therapy-eyebrow { margin-bottom: 10px; color: #aa7655; font-weight: 600; font-size: 14px; }
+    html[lang="he"] body .therapy-page .therapy-lead { font-size: clamp(1.05rem, 1.6vw, 1.25rem) !important; color: var(--therapy-ink); }
+    .therapy-hero-image { margin: 0; position: relative; isolation: isolate; }
+    .therapy-hero-image::before { content: ""; position: absolute; inset: 16px -12px -13px 18px; z-index: -1; background: #f2dcca; border-radius: 45% 45% 23px 23px; }
+    .therapy-hero-image img { width: 100%; height: auto; aspect-ratio: 1.18; object-fit: cover; object-position: 63% center; display: block; border-radius: 45% 45% 23px 23px; }
+    .therapy-hero-image figcaption { margin-top: 20px; text-align: center; color: var(--therapy-muted); font-size: 14px; }
+    .therapy-section { padding-block: clamp(48px, 6.5vw, 86px); }
+    .therapy-explanation { background: var(--therapy-mint); }
+    .therapy-article { max-width: 850px; margin-inline: auto; }
+    .therapy-article h2 { text-align: center; }
+    html[lang="he"] body .therapy-article p { font-size: clamp(1rem, 1.35vw, 1.125rem) !important; }
+    .therapy-role { background: var(--therapy-peach); }
+    .therapy-hero-contact { display: inline-flex; align-items: center; justify-content: center; margin-top: 9px; padding: 11px 25px; min-height: 46px; border-radius: 999px; background: var(--therapy-forest); color: white; text-decoration: none; font-weight: 700; }
+    .therapy-hero-contact:hover { background: #235e43; }
+    .therapy-contact { background: linear-gradient(155deg, #deebdf, #f4ebdb); }
+    .therapy-form-panel { width: min(640px, 100%); margin-inline: auto; border-radius: 26px; padding: clamp(24px, 4vw, 46px); background: var(--therapy-paper); box-shadow: 0 18px 44px rgba(39,64,45,.08); }
+    .therapy-form-panel h2, .therapy-form-panel > p { text-align: center; }
+    .therapy-form { display: grid; gap: 18px; margin-top: 27px; }
+    .therapy-form label { display: block; font-size: 16px; color: var(--therapy-forest); font-weight: 600; }
+    .therapy-form input:not([type="checkbox"]), .therapy-form textarea, .therapy-form select {
+      display: block; width: 100%; min-height: 48px; padding: 11px 15px; margin-top: 7px;
+      font: inherit; font-size: 16px; color: var(--therapy-ink); background: #fffefb;
+      border: 1px solid #d9dfd5; border-radius: 12px; box-shadow: none;
+    }
+    .therapy-form input::placeholder, .therapy-form textarea::placeholder { color: #969e97; }
+    .therapy-form textarea { min-height: 100px; resize: vertical; }
+    .therapy-form input[type="tel"] { direction: ltr; text-align: left; }
+    .therapy-form .therapy-optional { color: var(--therapy-muted); font-weight: 400; font-size: 14px; }
+    .therapy-form .therapy-consent { display: flex; align-items: flex-start; gap: 10px; color: var(--therapy-muted); font-weight: 400; line-height: 1.6; }
+    .therapy-form input[type="checkbox"] { width: 18px; height: 18px; flex: 0 0 18px; margin: 4px 0 0; accent-color: var(--therapy-forest); }
+    .therapy-submit { min-height: 49px; padding: 12px 20px; width: 100%; border: 0; border-radius: 999px; background: var(--therapy-forest); color: white; font: inherit; font-weight: 700; cursor: pointer; }
+    .therapy-submit:hover { background: #235e43; }
+    .therapy-form .therapy-form-note { color: var(--therapy-muted); font-size: 13px; line-height: 1.65; margin: 0; }
+    .therapy-form-note a { color: var(--therapy-forest); text-decoration: underline; }
+    .therapy-form-error { color: #9a3d2e; min-height: 0; font-size: 14px; }
+    @media (max-width: 980px) { .desktop-nav { display: none; } .nav-button { margin-inline-start: auto; } }
+    @media (max-width: 760px) {
+      .therapy-wrap { width: calc(100% - 40px); }
+      .therapy-hero-grid { grid-template-columns: 1fr; gap: 36px; }
+      .therapy-hero-copy { text-align: center; }
+      .therapy-hero::before { width: 85vw; height: 340px; top: -120px; }
+      .therapy-hero-image { width: min(100%, 430px); margin-inline: auto; }
+      .therapy-hero-image img { aspect-ratio: 1.17; }
+      .therapy-article p { line-height: 1.85; }
+    }
+    @media (max-width: 620px) {
+      .nav-wrap { width: calc(100% - 24px); min-height: 66px; gap: 12px; }
+      .nav-button { font-size: 14px; padding: 8px 13px; }
+      .therapy-wrap { width: calc(100% - 36px); }
+      html[lang="he"] body .therapy-page h1 { font-size: clamp(1.9rem, 7.2vw, 2.4rem) !important; }
+      html[lang="he"] body .therapy-page h2 { font-size: clamp(1.65rem, 6vw, 2rem) !important; }
+      .therapy-form-panel { padding: 24px 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">דלגו לתוכן הראשי</a>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="/" aria-label="CareIL דף הבית"><span class="brand-mark" aria-hidden="true">✦</span><span dir="ltr">CareIL</span></a>
+      <nav class="desktop-nav" aria-label="ניווט ראשי">
+        <a href="/#therapy">טיפול רגשי</a>
+        <a href="/#product">מוצרים וכלים</a>
+        <a href="/#clinic">ניהול קליניקה</a>
+        <a href="/he/Info/about">קצת עלינו</a>
+      </nav>
+      <a class="nav-button" href="/login">כניסה למערכת</a>
+    </div>
+  </header>
+
+  <main class="therapy-page" id="main-content">
+    <section class="therapy-hero" aria-labelledby="therapy-title">
+      <div class="therapy-wrap therapy-hero-grid">
+        <div class="therapy-hero-copy">
+          <p class="therapy-eyebrow">טיפול רגשי באמצעות אומנויות</p>
+          <h1 id="therapy-title">טיפול הורה–ילד</h1>
+          <p class="therapy-lead">מרחב טיפולי משותף להורה ולילד, המאפשר להעמיק את ההבנה ההדדית ולגלות דרכים חדשות ליצירת קרבה וביטחון בתוך הקשר.</p>
+          <a class="therapy-hero-contact" href="#contact">ליצירת קשר</a>
+        </div>
+        <figure class="therapy-hero-image">
+          <img src="{{ url_for('static', filename='img/parent-child-therapy.webp') }}" alt="הורה, ילדה ומטפלת במפגש יצירה משותף במרחב טיפולי" width="1400" height="788" fetchpriority="high" decoding="async">
+        </figure>
+      </div>
+    </section>
+
+    <section class="therapy-section therapy-explanation" aria-labelledby="explanation-title">
+      <div class="therapy-wrap therapy-article">
+        <h2 id="explanation-title">מהו טיפול הורה–ילד?</h2>
+        <p>במפגשים מתבוננים יחד באופן שבו ההורה והילד מתקשרים, מביעים רגשות, מגיבים זה לזה ומתמודדים עם תסכול, שינוי או אי־הסכמה. המרחב הטיפולי מאפשר להכיר לעומק את הצרכים, הרגשות ודפוסי התקשורת של כל אחד מהם, ולגלות דרכים נוספות ליצירת קרבה, ביטחון והבנה הדדית.</p>
+        <p>בתוך המפגש ניתן להתעכב על רגעים המתרחשים באופן טבעי בין ההורה לילד, להבין מה כל אחד מביא אל הקשר וליצור בהדרגה אפשרויות חדשות של הקשבה ותגובה. המטפלת מסייעת להורה להתבונן מעבר להתנהגות הגלויה של הילד, לזהות את הצורך הרגשי שעשוי לעמוד מאחוריה ולהגיב אליו באופן מותאם ומווסת יותר.</p>
+        <p>במקביל, הילד זוכה לחוות את ההורה כדמות נוכחת, קשובה וזמינה, שיכולה להישאר לצידו גם ברגעים של קושי. כך מתחזקות בהדרגה תחושת הביטחון והקרבה בתוך הקשר.</p>
+      </div>
+    </section>
+
+    <section class="therapy-section therapy-role" aria-labelledby="role-title">
+      <div class="therapy-wrap therapy-article">
+        <h2 id="role-title">מה תפקידה של המטפלת?</h2>
+        <p>המטפלת נוכחת במפגש כדי להתבונן, להקשיב ולסייע להורה ולילד להבין טוב יותר את המתרחש ביניהם. העבודה נעשית מתוך רגישות וכבוד לדרך הייחודית של כל משפחה, תוך זיהוי הכוחות שכבר קיימים בקשר וחיזוק היכולת של ההורה והילד לראות, להבין ולהגיב זה לזה.</p>
+        <p>בהתאם לצורך, משולבים גם מפגשים עם ההורים ללא נוכחות הילד. מפגשים אלו מאפשרים להעמיק בהבנת עולמו הרגשי של הילד, לחשוב יחד על מצבים שעולים בבית וללוות את התהליך והשינויים המתרחשים בקשר.</p>
+      </div>
+    </section>
+
+    <section class="therapy-section therapy-contact" id="contact" aria-labelledby="contact-title">
+      <div class="therapy-wrap">
+        <div class="therapy-form-panel">
+          <h2 id="contact-title">רוצים לבדוק אם טיפול הורה–ילד יכול להתאים לכם?</h2>
+          <p>השאירו פרטים ואחזור אליכם לשיחה קצרה ונעימה.</p>
+          <form class="therapy-form" id="therapy-contact-form" method="post" action="#contact">
+            <label>שם מלא
+              <input name="name" type="text" autocomplete="name" placeholder="השם שלכם" required maxlength="100">
+            </label>
+            <label>טלפון
+              <input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="050-0000000" required maxlength="30">
+            </label>
+            <label>גיל הילד/ה <span class="therapy-optional">(לא חובה)</span>
+              <input name="age" type="number" inputmode="numeric" min="0" max="20" step="1" placeholder="לדוגמה: 5">
+            </label>
+            <label>מתי נוח לחזור אליכם?
+              <select name="preferred_time">
+                <option value="">בחרו זמן שנוח לכם</option>
+                <option value="בוקר">בוקר</option>
+                <option value="צהריים">צהריים</option>
+                <option value="ערב">ערב</option>
+                <option value="בכל שעה">בכל שעה</option>
+              </select>
+            </label>
+            <label>במה תרצו לשתף? <span class="therapy-optional">(לא חובה)</span>
+              <textarea name="message" placeholder="אפשר לכתוב בכמה מילים" maxlength="350"></textarea>
+            </label>
+            <p class="therapy-form-note">לשמירה על פרטיות, אין צורך לציין כאן שם של הילד/ה או פרטים טיפוליים רגישים.</p>
+            <label class="therapy-consent">
+              <input type="checkbox" name="consent" required>
+              <span>אני מאשר/ת יצירת קשר לצורך מענה לפנייה.</span>
+            </label>
+            <button class="therapy-submit" type="submit">המשך לשליחת פרטים ב־WhatsApp</button>
+            <p class="therapy-form-note">ייפתח נוסח הודעה ב־WhatsApp. הפנייה תישלח רק לאחר שתאשרו את השליחה שם.</p>
+            <p class="therapy-form-error" id="therapy-form-error" role="alert" hidden></p>
+          </form>
+          <noscript><style>#therapy-contact-form{display:none}</style><p>אפשר ליצור קשר בטלפון <a href="tel:+972509127180">050-9127180</a>.</p></noscript>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="/" aria-label="CareIL דף הבית"><span class="brand-mark" aria-hidden="true">✦</span><span>CareIL</span></a>
+    <p>טיפול, נשימה, מיינדפולנס וכלים חכמים לניהול הקליניקה.</p>
+    <p class="copyright">© CareIL</p>
+  </footer>
+  <script>
+    (() => {
+      const form = document.getElementById('therapy-contact-form');
+      const error = document.getElementById('therapy-form-error');
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        error.hidden = true;
+        if (!form.reportValidity()) return;
+        const formData = new FormData(form);
+        const name = String(formData.get('name') || '').trim();
+        const phone = String(formData.get('phone') || '').trim();
+        if (!name || phone.replace(/\D/g, '').length < 7) {
+          error.textContent = 'אנא מלאו שם ומספר טלפון תקין.';
+          error.hidden = false;
+          return;
+        }
+        const fields = [
+          'שלום קארין, אשמח לשמוע פרטים על טיפול הורה–ילד.',
+          'שם: ' + name,
+          'טלפון: ' + phone
+        ];
+        const age = String(formData.get('age') || '').trim();
+        const time = String(formData.get('preferred_time') || '').trim();
+        const message = String(formData.get('message') || '').trim();
+        if (age) fields.push('גיל הילד/ה: ' + age);
+        if (time) fields.push('זמן נוח לחזרה: ' + time);
+        if (message) fields.push('הודעה: ' + message);
+        window.location.assign('https://wa.me/972509127180?text=' + encodeURIComponent(fields.join('\n')));
+      });
+    })();
+  </script>
+</body>
+</html>

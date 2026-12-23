@@ -69,9 +69,214 @@ class DatabaseManager:
         self.ensure_clinical_forms_schema(conn)
         self.ensure_whatsapp_webhook_schema(conn)
         self.ensure_meta_social_schema(conn)
+        if (client_key or self.default_client_key) == self.default_client_key:
+            self.ensure_store_schema(conn)
         #conn.row_factory = sqlite3.Row  # Enable dict-like row access
         conn.row_factory = self.dict_factory
         return conn
+
+    @staticmethod
+    def ensure_store_schema(conn):
+        """Create the central CareIL catalogue and one-time checkout tables."""
+        conn.executescript('''
+            CREATE TABLE IF NOT EXISTS store_products (
+                product_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                code TEXT NOT NULL UNIQUE,
+                name TEXT NOT NULL,
+                description TEXT,
+                kind TEXT NOT NULL DEFAULT 'physical'
+                    CHECK (kind IN ('physical', 'license', 'service', 'test')),
+                price REAL NOT NULL CHECK (price >= 0),
+                shipping REAL NOT NULL DEFAULT 0 CHECK (shipping >= 0),
+                currency TEXT NOT NULL DEFAULT 'ILS',
+                image_url TEXT,
+                is_active INTEGER NOT NULL DEFAULT 1 CHECK (is_active IN (0, 1)),
+                is_public INTEGER NOT NULL DEFAULT 1 CHECK (is_public IN (0, 1)),
+                is_test INTEGER NOT NULL DEFAULT 0 CHECK (is_test IN (0, 1)),
+                sort_order INTEGER NOT NULL DEFAULT 0,
+                created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+            );
+
+            CREATE TABLE IF NOT EXISTS store_orders (
+                order_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                public_token_hash TEXT NOT NULL UNIQUE,
+                product_id INTEGER NOT NULL,
+                product_code TEXT NOT NULL,
+                product_name TEXT NOT NULL,
+                full_name TEXT NOT NULL,
+                email TEXT NOT NULL COLLATE NOCASE,
+                phone TEXT NOT NULL,
+                address TEXT,
+                city TEXT,
+                postal_code TEXT,
+                fulfillment_method TEXT NOT NULL DEFAULT 'delivery',
+                pickup_location_id INTEGER,
+                pickup_name TEXT,
+                pickup_address TEXT,
+                subtotal REAL NOT NULL,
+                shipping REAL NOT NULL DEFAULT 0,
+                total REAL NOT NULL,
+                currency TEXT NOT NULL DEFAULT 'ILS',
+                status TEXT NOT NULL DEFAULT 'pending',
+                morning_session_id TEXT,
+                morning_checkout_url TEXT,
+                created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                paid_at DATETIME,
+                FOREIGN KEY (product_id) REFERENCES store_products(product_id)
+            );
+
+            CREATE TABLE IF NOT EXISTS store_pickup_locations (
+                pickup_location_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                code TEXT NOT NULL UNIQUE,
+                name TEXT NOT NULL,
+                address TEXT NOT NULL,
+                city TEXT NOT NULL,
+                is_active INTEGER NOT NULL DEFAULT 1 CHECK (is_active IN (0, 1)),
+                sort_order INTEGER NOT NULL DEFAULT 0,
+                created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+            );
+
+            CREATE INDEX IF NOT EXISTS idx_store_products_public
+                ON store_products(is_active, is_public, sort_order);
+            CREATE INDEX IF NOT EXISTS idx_store_orders_status
+                ON store_orders(status, created_at);
+        ''')
+        order_columns = {
+            row[1] for row in conn.execute('PRAGMA table_info(store_orders)').fetchall()
+        }
+        for column, definition in {
+            'fulfillment_method': "TEXT NOT NULL DEFAULT 'delivery'",
+            'pickup_location_id': 'INTEGER',
+            'pickup_name': 'TEXT',
+            'pickup_address': 'TEXT',
+        }.items():
+            if column not in order_columns:
+                conn.execute(f'ALTER TABLE store_orders ADD COLUMN {column} {definition}')
+        defaults = (
+            ('breathing-kit', 'ערכת רגע לנשום',
+             'ערכת נשימה ומיינדפולנס הכוללת מנורת נשימה וכרטיסיות תרגול.',
+             'physical', 159, 35, 'ILS',
+             '/static/images/breathe/breathing-kit.webp', 1, 1, 0, 10),
+            ('basic-year', 'רישיון CareIL Basic לשנה',
+             'רישיון שימוש לשנה אחת בתשלום חד-פעמי וללא חידוש אוטומטי.',
+             'license', 590, 0, 'ILS', None, 1, 1, 0, 20),
+            ('professional-year', 'רישיון CareIL Professional לשנה',
+             'רישיון שימוש לשנה אחת בתשלום חד-פעמי וללא חידוש אוטומטי.',
+             'license', 890, 0, 'ILS', None, 1, 1, 0, 30),
+        )
+        conn.executemany('''
+            INSERT INTO store_products
+                (code,name,description,kind,price,shipping,currency,image_url,
+                 is_active,is_public,is_test,sort_order)
+            VALUES(?,?,?,?,?,?,?,?,?,?,?,?)
+            ON CONFLICT(code) DO NOTHING
+        ''', defaults)
+        conn.execute('''
+            INSERT INTO store_pickup_locations
+                (code,name,address,city,is_active,sort_order)
+            VALUES('atlit-shahaf-22','איסוף עצמי מעתלית','שחף 22','עתלית',1,10)
+            ON CONFLICT(code) DO NOTHING
+        ''')
+        conn.commit()
+
+    @staticmethod
+    def list_store_products(conn, *, public_only=False):
+        sql = 'SELECT * FROM store_products WHERE is_active=1'
+        if public_only:
+            sql += ' AND is_public=1 AND is_test=0'
+        sql += ' ORDER BY is_test DESC, sort_order, product_id'
+        return conn.execute(sql).fetchall()
+
+    @staticmethod
+    def get_store_product(conn, code, *, include_private=False):
+        sql = 'SELECT * FROM store_products WHERE code=? AND is_active=1'
+        if not include_private:
+            sql += ' AND is_public=1 AND is_test=0'
+        return conn.execute(sql + ' LIMIT 1', (code,)).fetchone()
+
+    @staticmethod
+    def create_store_product(conn, *, code, name, description, kind, price,
+                             shipping, image_url, is_public, is_test):
+        cursor = conn.execute('''
+            INSERT INTO store_products
+                (code,name,description,kind,price,shipping,currency,image_url,
+                 is_active,is_public,is_test,sort_order)
+            VALUES(?,?,?,?,?,?,'ILS',?,1,?,?,100)
+        ''', (code, name, description, kind, price, shipping,
+              image_url or None, int(bool(is_public)), int(bool(is_test))))
+        conn.commit()
+        return cursor.lastrowid
+
+    @staticmethod
+    def list_store_pickup_locations(conn, *, active_only=True):
+        sql = 'SELECT * FROM store_pickup_locations'
+        if active_only:
+            sql += ' WHERE is_active=1'
+        return conn.execute(
+            sql + ' ORDER BY sort_order, pickup_location_id').fetchall()
+
+    @staticmethod
+    def get_store_pickup_location(conn, pickup_location_id):
+        return conn.execute('''
+            SELECT * FROM store_pickup_locations
+            WHERE pickup_location_id=? AND is_active=1 LIMIT 1
+        ''', (pickup_location_id,)).fetchone()
+
+    @staticmethod
+    def create_store_pickup_location(conn, *, code, name, address, city,
+                                     sort_order=100):
+        cursor = conn.execute('''
+            INSERT INTO store_pickup_locations
+                (code,name,address,city,is_active,sort_order)
+            VALUES(?,?,?,?,1,?)
+        ''', (code, name, address, city, sort_order))
+        conn.commit()
+        return cursor.lastrowid
+
+    @staticmethod
+    def create_store_order(conn, *, public_token_hash, product, full_name,
+                           email, phone, address, city, postal_code,
+                           fulfillment_method='delivery', pickup_location=None):
+        subtotal = round(float(product.get('subtotal', product.get('price', 0))), 2)
+        shipping = (round(float(product['shipping']), 2)
+                    if fulfillment_method == 'delivery' else 0)
+        pickup_id = pickup_location['pickup_location_id'] if pickup_location else None
+        pickup_name = pickup_location['name'] if pickup_location else None
+        pickup_address = (f"{pickup_location['address']}, {pickup_location['city']}"
+                          if pickup_location else None)
+        cursor = conn.execute('''
+            INSERT INTO store_orders
+                (public_token_hash,product_id,product_code,product_name,
+                 full_name,email,phone,address,city,postal_code,
+                 fulfillment_method,pickup_location_id,pickup_name,pickup_address,
+                 subtotal,shipping,total,currency)
+            VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+        ''', (public_token_hash, product['product_id'], product['code'],
+              product['name'], full_name, email, phone, address, city,
+              postal_code, fulfillment_method, pickup_id, pickup_name,
+              pickup_address, subtotal, shipping, round(subtotal + shipping, 2),
+              product['currency']))
+        conn.commit()
+        return cursor.lastrowid
+
+    @staticmethod
+    def save_store_checkout(conn, *, order_id, provider_session_id, checkout_url):
+        conn.execute('''
+            UPDATE store_orders
+            SET status='checkout_created', morning_session_id=?,
+                morning_checkout_url=?
+            WHERE order_id=? AND status='pending'
+        ''', (provider_session_id, checkout_url, order_id))
+        conn.commit()
+
+    @staticmethod
+    def get_store_order_by_token_hash(conn, token_hash):
+        return conn.execute(
+            'SELECT * FROM store_orders WHERE public_token_hash=? LIMIT 1',
+            (token_hash,),
+        ).fetchone()
 
     @staticmethod
     def ensure_meta_social_schema(conn):

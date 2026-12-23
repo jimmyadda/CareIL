@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff8ef">
+  <meta name="description" content="מסע של רוגע בגוף - תרגול הרפיה מונחה מבית CareIL">
+  <title>מסע של רוגע בגוף | CareIL</title>
+  <style>
+    :root { --forest:#174b35; --sage:#91aa80; --cream:#fff8ef; --ink:#183d30; --muted:#647168; --peach:#e7a078; --glow:#ffd76d; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:linear-gradient(180deg,#fffaf3,#eef3eb); font-family:Arial,"Noto Sans Hebrew",sans-serif; line-height:1.5; }
+    button,a { font:inherit; }
+    .page { width:min(100%,980px); min-height:100svh; margin:auto; padding-bottom:30px; background:rgba(255,249,240,.92); }
+    .topbar { min-height:70px; padding:10px clamp(14px,4vw,38px); display:grid; grid-template-columns:48px 1fr 48px; align-items:center; }
+    .icon { width:44px; height:44px; border:0; border-radius:50%; display:grid; place-items:center; color:var(--forest); background:transparent; text-decoration:none; font-size:1.6rem; cursor:pointer; }
+    .brand { text-align:center; color:var(--forest); font-family:Georgia,serif; font-size:clamp(2rem,5vw,2.7rem); }
+    .intro { padding:6px 20px 20px; text-align:center; }
+    .intro h1 { margin:0; color:var(--forest); font-size:clamp(2.1rem,7vw,4rem); line-height:1.08; }
+    .intro p { margin:.45rem auto 0; color:var(--muted); font-size:clamp(1rem,2.7vw,1.2rem); }
+    .person-picker { width:min(94%,800px); margin:0 auto 14px; padding:12px; display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:8px; }
+    .person-picker strong { margin-inline-end:5px; color:var(--forest); }
+    .person-picker button { min-width:92px; min-height:42px; padding:.55rem 1rem; border:1px solid rgba(23,75,53,.18); border-radius:999px; color:var(--forest); background:rgba(255,255,255,.86); cursor:pointer; transition:background .2s ease,transform .2s ease,box-shadow .2s ease; }
+    .person-picker button:hover { transform:translateY(-1px); }
+    .person-picker button[aria-pressed="true"] { border-color:#9eb66f; background:#dfe9c5; box-shadow:0 5px 14px rgba(37,79,55,.12); font-weight:800; }
+    .practice { width:min(94%,800px); margin:auto; overflow:hidden; border:1px solid rgba(23,75,53,.13); border-radius:30px; background:linear-gradient(180deg,#edf2ef,#faf2e5 72%); box-shadow:0 20px 55px rgba(35,61,51,.15); }
+    .instruction { min-height:116px; padding:20px; display:grid; place-items:center; text-align:center; background:rgba(255,251,244,.8); }
+    .instruction strong { display:block; color:var(--forest); font-size:clamp(1.55rem,4.5vw,2.3rem); }
+    .instruction span { display:block; color:var(--muted); font-size:clamp(.95rem,2.8vw,1.12rem); }
+    .scene { position:relative; min-height:500px; display:grid; place-items:center; overflow:hidden; background:linear-gradient(180deg,#e9f0ed,#faf2e5); }
+    .figure { position:relative; z-index:2; width:min(92%,500px); aspect-ratio:4/5; }
+    .body-image { display:block; width:100%; height:100%; object-fit:cover; object-position:center; border-radius:26px; filter:drop-shadow(0 10px 18px rgba(36,65,52,.12)); transition:opacity .18s ease; }
+    .body-image.changing { opacity:.18; }
+    .glow { position:absolute; z-index:4; left:50%; top:var(--y); width:var(--size,70px); height:var(--size,70px); transform:translate(-50%,-50%); border-radius:50%; opacity:0; background:radial-gradient(circle,rgba(255,248,191,.98) 0 12%,rgba(255,214,101,.72) 35%,rgba(255,190,61,.1) 68%,transparent 72%); filter:blur(.5px); transition:top 1.2s ease,left 1.2s ease,width 1s ease,height 1s ease,opacity .7s ease; animation:pulse 2.4s ease-in-out infinite; }
+    .glow.on { opacity:1; }
+    .progress { display:flex; justify-content:center; gap:8px; padding:10px 16px 2px; }
+    .progress i { width:11px; height:11px; border-radius:50%; background:#d9dfd4; transition:.4s; }
+    .progress i.active { width:30px; border-radius:999px; background:var(--peach); }
+    .controls { padding:16px clamp(14px,4vw,28px) 24px; background:rgba(255,250,242,.9); }
+    .durations { display:flex; justify-content:center; gap:8px; margin-bottom:14px; }
+    .durations button { min-width:84px; min-height:42px; border:1px solid rgba(23,75,53,.18); border-radius:999px; color:var(--forest); background:#fff; cursor:pointer; }
+    .durations button[aria-pressed="true"] { background:#dfe9c5; border-color:#a8bd79; font-weight:800; }
+    .action { display:grid; grid-template-columns:auto 1fr auto; gap:10px; align-items:center; direction:ltr; }
+    .primary { min-height:56px; border:0; border-radius:999px; color:#fff; background:linear-gradient(#24734c,#0f5a34); font-size:1.2rem; font-weight:800; cursor:pointer; box-shadow:0 10px 24px rgba(18,86,53,.24); }
+    .secondary { min-height:44px; border:0; color:var(--forest); background:transparent; cursor:pointer; direction:rtl; }
+    .note { margin:18px auto 0; padding:0 20px; max-width:760px; text-align:center; color:var(--muted); }
+    @keyframes pulse { 50% { transform:translate(-50%,-50%) scale(1.14); filter:blur(1px); } }
+    @media(max-width:600px){ .person-picker strong{width:100%;text-align:center}.person-picker button{flex:1;min-width:78px}.scene{min-height:470px}.figure{width:96%}.action{grid-template-columns:auto 1fr auto}.secondary{font-size:.88rem} }
+    @media(min-width:900px){ .page{margin-block:26px;min-height:auto;border-radius:34px;box-shadow:0 30px 90px rgba(38,61,53,.16)} }
+    @media(prefers-reduced-motion:reduce){ .glow{animation:none;transition:none} }
+  </style>
+</head>
+<body>
+<main class="page">
+  <nav class="topbar"><button class="icon" type="button" aria-label="תפריט">☰</button><div class="brand">CareIL</div><a class="icon" href="/breathe" aria-label="חזרה">‹</a></nav>
+  <header class="intro"><h1>מסע של רוגע בגוף</h1><p>עוברים בגוף, שמים לב ומאפשרים לכל אזור להתרכך מעט</p></header>
+  <div class="person-picker" aria-label="בחירת דמות לתרגול">
+    <strong>עם מי נתרגל?</strong>
+    <button type="button" data-person="woman" data-src="{{ url_for('static', filename='img/body-relaxation-cropped.webp') }}" aria-pressed="true">אישה</button>
+    <button type="button" data-person="man" data-src="{{ url_for('static', filename='img/body-relaxation-man.webp') }}" aria-pressed="false">גבר</button>
+    <button type="button" data-person="child" data-src="{{ url_for('static', filename='img/body-relaxation-child.webp') }}" aria-pressed="false">ילד/ה</button>
+  </div>
+  <section class="practice" aria-labelledby="areaTitle">
+    <div class="instruction" aria-live="polite"><div><strong id="areaTitle">מוכנים למסע?</strong><span id="areaText">בחרו זמן והתחילו כשנוח לכם</span></div></div>
+    <div class="scene">
+      <div class="figure" id="figure" aria-hidden="true">
+        <img class="body-image" id="bodyImage" src="{{ url_for('static', filename='img/body-relaxation-cropped.webp') }}" alt="">
+        <span class="glow" id="glow" style="--y:17%;--size:74px"></span>
+        <span class="glow" id="glowSecondary" style="--y:17%;--size:74px"></span>
+      </div>
+    </div>
+    <div class="progress" id="progress" aria-label="התקדמות"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="controls">
+      <div class="durations"><button data-duration="60" aria-pressed="true">דקה</button><button data-duration="180" aria-pressed="false">3 דקות</button><button data-duration="300" aria-pressed="false">5 דקות</button></div>
+      <div class="action"><button class="secondary" id="voice" type="button" aria-pressed="true">🔊 עם קול</button><button class="primary" id="start" type="button">מתחילים</button><button class="secondary" id="skip" type="button">דלגו לאזור הבא</button></div>
+    </div>
+  </section>
+  <p class="note">אין צורך לגעת בגוף או לבצע משהו „נכון”. רק לשים לב למה שנעשה מעט רך יותר.</p>
+</main>
+<script>
+(() => {
+  const steps=[
+    {title:'מרפים את המצח',text:'שימו לב למצח… ואפשרו לו להתרכך.',y:'22%',x:'40%',size:'72px'},
+    {title:'מרפים את הלסת',text:'שימו לב ללסת… תנו לה לנוח מעט.',y:'28%',x:'40%',size:'64px'},
+    {title:'מרפים את הכתפיים',text:'נושמים… ומאפשרים לכתפיים לרדת מעט.',y:'35%',x:'40%',size:'128px'},
+    {title:'מרפים את כפות הידיים',text:'שימו לב לכפות הידיים… אולי הן נעשות מעט רכות יותר.',y:'60%',x:'16%',x2:'64%',size:'82px'},
+    {title:'מרככים את הבטן',text:'נותנים לבטן לנוע בחופשיות עם הנשימה.',y:'51%',x:'40%',size:'96px'},
+    {title:'מרפים את הרגליים',text:'נותנים לרגליים להיות כבדות ושקטות.',y:'78%',x:'40%',size:'128px'}
+  ];
+  const glow=document.getElementById('glow'),glowSecondary=document.getElementById('glowSecondary'),bodyImage=document.getElementById('bodyImage'),title=document.getElementById('areaTitle'),text=document.getElementById('areaText'),start=document.getElementById('start'),skip=document.getElementById('skip'),voice=document.getElementById('voice'),dots=[...document.querySelectorAll('#progress i')];
+  let index=-1,timer=null,running=false,voiceOn=true,duration=60;
+  function speak(value){ if(!voiceOn||!('speechSynthesis' in window))return; speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(value);u.lang='he-IL';u.rate=.78;speechSynthesis.speak(u); }
+  function show(i){ index=i; const s=steps[i]; glow.classList.remove('on');glowSecondary.classList.remove('on'); setTimeout(()=>{[glow,glowSecondary].forEach(g=>{g.style.setProperty('--y',s.y);g.style.setProperty('--size',s.size)});glow.style.left=s.x;glow.classList.add('on');if(s.x2){glowSecondary.style.left=s.x2;glowSecondary.classList.add('on')}},220);title.textContent=s.title;text.textContent=s.text;dots.forEach((d,n)=>d.classList.toggle('active',n===i));speak(s.text); }
+  function next(){ if(index>=steps.length-1){finish();return} show(index+1); }
+  function schedule(){clearInterval(timer); const seconds=Math.max(5,Math.floor(duration/steps.length));timer=setInterval(next,seconds*1000);}
+  function begin(){running=true;start.textContent='השהיה';show(index<0?0:index);schedule();}
+  function finish(){clearInterval(timer);running=false;glowSecondary.classList.remove('on');glow.style.left='40%';glow.style.setProperty('--y','55%');glow.style.setProperty('--size','360px');glow.classList.add('on');title.textContent='המסע הסתיים';text.textContent='אין צורך להיות רפויים לגמרי. רק לשים לב למה שנעשה מעט רך יותר.';start.textContent='מתחילים שוב';index=-1;speak(text.textContent);}
+  start.addEventListener('click',()=>{if(!running){begin()}else{running=false;clearInterval(timer);start.textContent='ממשיכים';window.speechSynthesis?.cancel?.()}});
+  skip.addEventListener('click',()=>{if(index<0)begin();else next()});
+  voice.addEventListener('click',()=>{voiceOn=!voiceOn;voice.setAttribute('aria-pressed',String(voiceOn));voice.textContent=voiceOn?'🔊 עם קול':'🔇 ללא קול';if(!voiceOn)window.speechSynthesis?.cancel?.()});
+  document.querySelectorAll('[data-duration]').forEach(b=>b.addEventListener('click',()=>{duration=Number(b.dataset.duration);document.querySelectorAll('[data-duration]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));if(running)schedule()}));
+  document.querySelectorAll('[data-person]').forEach(button=>{
+    const preload=new Image();preload.src=button.dataset.src;
+    button.addEventListener('click',()=>{
+      if(button.getAttribute('aria-pressed')==='true')return;
+      document.querySelectorAll('[data-person]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+      bodyImage.classList.add('changing');
+      const swap=()=>{bodyImage.src=button.dataset.src;bodyImage.onload=()=>bodyImage.classList.remove('changing')};
+      setTimeout(swap,120);
+    });
+  });
+})();
+</script>
+</body>
+</html>

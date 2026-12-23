@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ניהול מוצרים | CareIL</title>
+  <link rel="stylesheet" href="/static/css/shop.css?v=1">
+  <style>
+    .admin-shell{width:min(1100px,calc(100% - 28px));margin:35px auto}.admin-card{background:#fff;border:1px solid #dce4d7;border-radius:20px;padding:25px;margin-bottom:22px}.admin-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.admin-table{width:100%;border-collapse:collapse}.admin-table th,.admin-table td{padding:12px;border-bottom:1px solid #e5ebe1;text-align:right}.check-row{display:flex;align-items:center;gap:8px}.check-row input{width:18px}.notice{padding:12px;border-radius:10px;background:#e7f2df;color:#275d36}.error{background:#fff0ed;color:#8b3028}@media(max-width:700px){.admin-grid{grid-template-columns:1fr}.admin-table{display:block;overflow:auto}}
+  </style>
+</head>
+<body><main class="admin-shell">
+  <a href="/careil-admin/clinics">← חזרה לניהול</a>
+  <h1>ניהול מוצרי החנות</h1>
+  {% if message %}<p class="notice">{{ message }}</p>{% endif %}
+  {% if error %}<p class="notice error">{{ error }}</p>{% endif %}
+  <section class="admin-card">
+    <h2>הוספת מוצר חדש או מוצר בדיקה</h2>
+    <form method="post">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <div class="admin-grid">
+        <label>קוד מוצר<input name="code" required pattern="[a-z0-9-]+" placeholder="test-payment"></label>
+        <label>שם המוצר<input name="name" required placeholder="בדיקת סליקה CareIL"></label>
+        <label>מחיר בש״ח<input name="price" type="number" min="0.01" step="0.01" required value="1"></label>
+        <label>משלוח בש״ח<input name="shipping" type="number" min="0" step="0.01" required value="0"></label>
+        <label>סוג<select name="kind"><option value="physical">מוצר פיזי</option><option value="license">רישיון</option><option value="service">שירות</option><option value="test" selected>בדיקה</option></select></label>
+        <label>כתובת תמונה<input name="image_url" placeholder="/static/images/..."></label>
+      </div>
+      <label>תיאור<textarea name="description" rows="3"></textarea></label>
+      <label class="check-row"><input type="checkbox" name="is_test" value="1" checked> מוצר בדיקה — לא יוצג בחנות הציבורית</label>
+      <label class="check-row"><input type="checkbox" name="is_public" value="1"> הצגה בחנות הציבורית</label>
+      <button class="pay-button" type="submit">שמירת מוצר</button>
+    </form>
+  </section>
+  <section class="admin-card">
+    <h2>נקודות איסוף עצמי</h2>
+    <form method="post" action="/careil-admin/store-pickup-locations">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <div class="admin-grid">
+        <label>קוד פנימי<input name="code" required pattern="[a-z0-9-]+" placeholder="haifa-office"></label>
+        <label>שם שיוצג ללקוח<input name="name" required placeholder="איסוף עצמי מחיפה"></label>
+        <label>כתובת<input name="address" required placeholder="שם הרחוב 1"></label>
+        <label>עיר<input name="city" required placeholder="חיפה"></label>
+      </div>
+      <button class="pay-button" type="submit">הוספת נקודת איסוף</button>
+    </form>
+    <table class="admin-table"><thead><tr><th>שם</th><th>כתובת</th><th>עיר</th><th>פעילה</th></tr></thead><tbody>
+      {% for location in pickup_locations %}<tr><td>{{ location.name }}</td><td>{{ location.address }}</td><td>{{ location.city }}</td><td>{{ 'כן' if location.is_active else 'לא' }}</td></tr>{% endfor %}
+    </tbody></table>
+  </section>
+  <section class="admin-card">
+    <h2>מוצרים קיימים</h2>
+    <table class="admin-table"><thead><tr><th>קוד</th><th>שם</th><th>מחיר</th><th>משלוח</th><th>סוג</th><th>ציבורי</th><th>פעיל</th></tr></thead><tbody>
+      {% for product in products %}<tr><td>{{ product.code }}</td><td>{{ product.name }}</td><td>₪{{ '%.2f'|format(product.price) }}</td><td>₪{{ '%.2f'|format(product.shipping) }}</td><td>{{ product.kind }}</td><td>{{ 'כן' if product.is_public else 'לא' }}</td><td>{{ 'כן' if product.is_active else 'לא' }}</td></tr>{% endfor %}
+    </tbody></table>
+  </section>
+</main></body></html>

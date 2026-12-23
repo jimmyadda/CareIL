@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>רכישה | CareIL</title>
+  <meta name="description" content="רכישת ערכת רגע לנשום או רישיון שנתי למערכת CareIL.">
+  <link rel="icon" href="/static/favicon.ico">
+  <link rel="stylesheet" href="/static/css/shop.css?v=1">
+</head>
+<body>
+  <header class="shop-header">
+    <a class="brand" href="/he"><img src="/static/img/therapy-hands-logo.png" alt=""><span>CareIL</span></a>
+    <a class="back-link" href="/he">חזרה לאתר</a>
+  </header>
+  <main>
+    <section class="hero">
+      <span class="eyebrow">מוצרים ורישיונות</span>
+      <h1>בוחרים, משלמים וממשיכים בנחת</h1>
+      <p>תשלום חד־פעמי ומאובטח באמצעות Morning ו־Grow. אין חידוש אוטומטי.</p>
+    </section>
+    {% if alert %}<div class="alert" role="alert">{{ alert }}</div>{% endif %}
+    <section class="product-grid" aria-label="מוצרים לרכישה">
+      <article class="product-card kit-card">
+        <div class="product-image"><img src="/static/images/breathe/breathing-kit.webp" alt="ערכת רגע לנשום באריזתה"></div>
+        <div class="product-content">
+          <span class="product-type">ערכה פיזית</span><h2>ערכת „רגע לנשום”</h2>
+          <p>ערכת נשימה ומיינדפולנס הכוללת מנורת נשימה וכרטיסיות תרגול.</p>
+          <ul><li>מחיר הערכה: 159 ₪</li><li>משלוח בישראל: 35 ₪</li><li>איסוף עצמי מעתלית: ללא עלות</li></ul>
+          <div class="price-row"><strong>החל מ־159 ₪</strong><span>לפי אופן המסירה</span></div>
+          <button type="button" class="buy-button" data-product="breathing-kit">לרכישת הערכה</button>
+        </div>
+      </article>
+      <article class="product-card">
+        <div class="product-content full-height">
+          <span class="product-type">רישיון שנתי</span><h2>CareIL Basic</h2>
+          <p>רישיון שימוש לשנה אחת, בתשלום חד־פעמי וללא חידוש אוטומטי.</p>
+          <ul><li>ניהול מטופלים ורשומות</li><li>יומן, פגישות וסיכומי מפגש</li><li>פורטל מטופל ובקשות תור</li></ul>
+          <div class="price-row"><strong>590 ₪</strong><span>לשנה</span></div>
+          <button type="button" class="buy-button secondary" data-product="basic-year">רכישת רישיון Basic</button>
+        </div>
+      </article>
+      <article class="product-card featured">
+        <span class="recommended">מומלץ</span>
+        <div class="product-content full-height">
+          <span class="product-type">רישיון שנתי</span><h2>CareIL Professional</h2>
+          <p>כל מה שכלול ב־Basic, לצד כלים מתקדמים לניהול הקליניקה.</p>
+          <ul><li>סנכרון Google Calendar</li><li>שאלונים ללא הגבלת כמות</li><li>הפקת קבלות דרך Morning</li></ul>
+          <div class="price-row"><strong>890 ₪</strong><span>לשנה</span></div>
+          <button type="button" class="buy-button" data-product="professional-year">רכישת Professional</button>
+        </div>
+      </article>
+    </section>
+  </main>
+  <dialog id="checkout-dialog">
+    <button class="dialog-close" type="button" aria-label="סגירה">×</button>
+    <div class="dialog-heading"><span class="eyebrow">מעבר לתשלום</span><h2 id="dialog-title">פרטי הרכישה</h2><p id="dialog-price"></p></div>
+    <form method="post" action="/he/shop/checkout">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="product_code" id="product-code">
+      <div class="field-row"><label>שם פרטי<input name="first_name" required autocomplete="given-name"></label><label>שם משפחה<input name="last_name" required autocomplete="family-name"></label></div>
+      <label>אימייל<input name="email" type="email" required autocomplete="email"></label>
+      <label>טלפון<input name="phone" type="tel" required autocomplete="tel"></label>
+      <fieldset id="fulfillment-fields" class="fulfillment-fields" hidden><legend>איך תרצו לקבל את הערכה?</legend><label class="choice"><input type="radio" name="fulfillment_method" value="delivery" checked><span><strong>משלוח עד הבית</strong><small>35 ₪</small></span></label><label class="choice"><input type="radio" name="fulfillment_method" value="pickup"><span><strong>איסוף עצמי</strong><small>ללא עלות</small></span></label></fieldset>
+      <div id="shipping-fields"><label>כתובת מלאה למשלוח<input name="address" autocomplete="street-address"></label><div class="field-row"><label>עיר<input name="city" autocomplete="address-level2"></label><label>מיקוד<input name="postal_code" autocomplete="postal-code"></label></div></div>
+      <div id="pickup-fields" hidden><label>נקודת איסוף<select name="pickup_location_id">{% for location in pickup_locations %}<option value="{{ location.pickup_location_id }}">{{ location.name }} — {{ location.address }}, {{ location.city }}</option>{% endfor %}</select></label></div>
+      <label class="consent"><input type="checkbox" name="accept_terms" value="yes" required><span>קראתי ואני מאשר/ת את <a href="/he/legal/terms" target="_blank">תנאי השימוש</a>, <a href="/he/legal/refunds" target="_blank">מדיניות הביטול וההחזרים</a> ו<a href="/he/legal/privacy" target="_blank">מדיניות הפרטיות</a>.</span></label>
+      <button class="pay-button" type="submit">המשך לתשלום מאובטח</button>
+      <small>פרטי הכרטיס מוזנים באתר המאובטח של Morning/Grow ואינם נשמרים ב־CareIL.</small>
+    </form>
+  </dialog>
+  <script>
+    const products = {{ products_json|safe }};
+    const dialog = document.getElementById('checkout-dialog');
+    const shipping = document.getElementById('shipping-fields');
+    const pickup = document.getElementById('pickup-fields');
+    const fulfillment = document.getElementById('fulfillment-fields');
+    let selectedProduct = null;
+    function updateFulfillment() {
+      if (!selectedProduct || selectedProduct.kind !== 'physical') return;
+      const method = document.querySelector('[name="fulfillment_method"]:checked').value;
+      const isDelivery = method === 'delivery';
+      shipping.hidden = !isDelivery; pickup.hidden = isDelivery;
+      shipping.querySelectorAll('input').forEach((input) => input.required = isDelivery);
+      pickup.querySelector('select').required = !isDelivery;
+      const total = isDelivery ? selectedProduct.total : selectedProduct.subtotal;
+      document.getElementById('dialog-price').textContent = `${total} ₪ · תשלום חד־פעמי`;
+    }
+    document.querySelectorAll('[name="fulfillment_method"]').forEach((radio) => radio.addEventListener('change', updateFulfillment));
+    document.querySelectorAll('[data-product]').forEach((button) => button.addEventListener('click', () => {
+      const code = button.dataset.product, product = products[code]; selectedProduct = product;
+      document.getElementById('product-code').value = code;
+      document.getElementById('dialog-title').textContent = product.name;
+      document.getElementById('dialog-price').textContent = `${product.total} ₪ · תשלום חד־פעמי`;
+      const physical = product.kind === 'physical';
+      fulfillment.hidden = !physical; shipping.hidden = !physical; pickup.hidden = true;
+      shipping.querySelectorAll('input').forEach((input) => input.required = physical);
+      pickup.querySelector('select').required = false;
+      if (physical) updateFulfillment();
+      dialog.showModal();
+    }));
+    document.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
+  </script>
+</body>
+</html>

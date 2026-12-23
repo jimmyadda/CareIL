@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CareIL | מקום לצמוח, כלים להרגיש</title>
+  <meta name="description" content="מוצרים וכלים לעולם הטיפול, קבוצות, קורסים וסדנאות, ופתרונות לניהול הקליניקה. הכירו את CareIL.">
+  <link rel="canonical" href="https://www.careil.net/">
+  <link rel="icon" href="/static/favicon.ico">
+  <link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}?v=1">
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/home.css') }}?v=2">
+
+<!--/*font*/-->
+      <link rel="stylesheet"
+      href="{{ url_for('static', filename='css/public-fonts.css') }}?v=2">
+
+
+<script src="{{ url_for('static', filename='js/home.js') }}?v=2"
+        defer></script>
+      
+      </head>
+<body>
+  <a class="skip-link" href="#main-content">דלגו לתוכן הראשי</a>
+
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="/" aria-label="CareIL דף הבית">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>CareIL</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="ניווט ראשי">
+        <a href="#therapy">טיפול רגשי</a>
+        <a href="#product">מוצרים וכלים</a>
+        <a href="#clinic">ניהול קליניקה</a>
+        <a href="#about">קצת עלינו</a>
+      </nav>
+
+      <a class="nav-button" href="/login">כניסה למערכת</a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-decoration hero-decoration-top" aria-hidden="true"></div>
+      <div class="hero-decoration hero-decoration-bottom" aria-hidden="true"></div>
+
+      <div class="hero-content">
+        <p class="eyebrow">ברוכים הבאים ל־CareIL</p>
+        <h1 id="hero-title">מקום שמחבר בין טיפול, נשימה ומיינדפולנס וכלים חכמים לניהול הקליניקה</h1>
+        <p class="hero-lead">טיפולים רגשיים, מוצרים וכלים לוויסות רגשי ומערכת שנבנתה במיוחד עבור מטפלות ומטפלים. הכול נולד מתוך העבודה הטיפולית ומתוך הקשבה לצרכים של ילדים, הורים ואנשי מקצוע.</p>
+
+        <div class="hero-actions">
+          <a class="button button-primary" href="#fit">מה מתאים לי?</a>
+          <a class="button button-secondary" href="#about">להכיר את CareIL</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="fit-section section" id="fit" aria-labelledby="fit-title">
+      <div class="section-heading">
+        <p class="eyebrow">בואו נמצא את הדרך שמתאימה לכם</p>
+        <h2 id="fit-title">מה מתאים לי עכשיו?</h2>
+      </div>
+
+      <div class="choice-grid">
+        <article class="choice-card choice-card-mint" id="therapy">
+          <div class="icon-circle" aria-hidden="true">♡</div>
+          <h3>אני מחפש/ת טיפול רגשי</h3>
+          <p>טיפול רגשי הוא מרחב בטוח ומכיל, שבו קשר, הקשבה ויצירה מאפשרים לתת מקום לרגשות ולנוע בקצב המתאים לעבר הבנה וצמיחה.</p>
+          <p class="choice-links">
+            <a href="/individual-therapy">טיפול פרטני</a>
+            <span aria-hidden="true">|</span>
+            <a href="/parent-child-therapy">טיפול הורה־ילד</a>
+            <span aria-hidden="true">|</span>
+            <a href="/Info/skillgroup/social-skills">טיפול קבוצתי</a>
+          </p>
+        </article>
+
+        <article class="choice-card choice-card-peach">
+          <div class="icon-circle" aria-hidden="true">✦</div>
+          <h3>אני מחפש/ת מוצרים וכלים לוויסות רגשי</h3>
+          <p class="card-emphasis">לפעמים כל מה שצריך הוא לעצור ולתת לעצמנו „רגע לנשום”.</p>
+          <p>ערכת נשימה ומיינדפולנס לילדים ולמבוגרים, שמאפשרת לעצור, לנשום ולתרגל ויסות רגשי בכל זמן ובכל מקום.</p>
+          <a class="text-link" href="#product">להכיר את „רגע לנשום”</a>
+        </article>
+
+        <article class="choice-card choice-card-sand">
+          <div class="icon-circle" aria-hidden="true">▣</div>
+          <h3>אני רוצה לנהל את הקליניקה</h3>
+          <p class="card-emphasis">פחות זמן על ניהול. יותר מקום לטיפול.</p>
+          <p>מטופלים, פגישות, תיעוד, העלאת מסמכים, תשלומים וקבלות במקום אחד נעים, ברור ומסודר.</p>
+          <a class="text-link" href="#clinic">להכיר את המערכת</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="product-section section" id="product" aria-labelledby="product-title">
+      <div class="product-copy">
+        <p class="eyebrow">המוצר שלנו</p>
+        <h2 id="product-title">לפעמים כל מה שצריך הוא לעצור ולתת לעצמנו „רגע לנשום”</h2>
+        <p>ערכת נשימה ומיינדפולנס שמשלבת מנורת נשימה וכרטיסי תרגול ומזמינה ילדים ומבוגרים לעצור, לנשום ולתרגל ויסות רגשי בכל זמן ובכל מקום.</p>
+        <a class="button button-primary" href="/breathe">להכיר את „רגע לנשום”</a>
+      </div>
+
+        <div class="breathing-visual">
+          <img
+            class="product-image"
+            src="/static/img/KitExample.webp"
+            alt="ערכת רגע לנשום הכוללת מנורת נשימה וכרטיסי תרגול"
+            width="1600"
+            height="1067"
+            loading="lazy"
+          >
+        </div>
+    </section>
+
+    <section class="clinic-section section" id="clinic" aria-labelledby="clinic-title">
+      <div class="clinic-copy">
+        <p class="eyebrow">CareIL לניהול קליניקה</p>
+        <h2 id="clinic-title">פחות זמן על ניהול. יותר מקום לטיפול.</h2>
+        <p>מערכת שנבנתה עבור מטפלות ומטפלים ומרכזת מטופלים, פגישות, תיעוד, העלאת מסמכים, תשלומים וקבלות במקום אחד.</p>
+        <!-- <a class="button button-primary" href="/clinic-management">להכיר את המערכת</a> -->
+
+        <a class="text-link button button-primary clinic-login" 
+        href="{{ url_for('index_page', lang='he') }}">להכיר את האפליקציה</a></div>
+
+      </div>
+
+      <div class="dashboard-visual" aria-hidden="true">
+        <span class="dashboard-dots">•••</span>
+        <span class="dashboard-panel"></span>
+        <span class="dashboard-column dashboard-column-light"></span>
+        <span class="dashboard-column dashboard-column-dark"></span>
+        <span class="dashboard-line dashboard-line-one"></span>
+        <span class="dashboard-line dashboard-line-two"></span>
+      </div>
+    </section>
+
+    <section class="about-section section" id="about" aria-labelledby="about-title">
+      <div class="about-orb" aria-hidden="true"><span>♙</span></div>
+      <div class="about-copy">
+        <h2 id="about-title">נעים להכיר, אני קארין</h2>
+        <p>קארין עדה, מטפלת רגשית בעלת תואר שני בטיפול באמצעות אומנויות. CareIL נולדה מתוך העבודה עם ילדים, הורים ואנשי מקצוע ומתוך הרצון ליצור טיפול וכלים מקצועיים, אנושיים ונעימים לשימוש.</p>
+        <a class="text-link" href="{{ url_for('about_page') }}">קצת עליי ועל CareIL <span aria-hidden="true">←</span></a>
+      </div>
+    </section>
+
+    <section class="closing-section section" aria-labelledby="closing-title">
+      <div class="closing-content">
+        <h2 id="closing-title">מה יכול להתאים לכם עכשיו?</h2>
+        <p>בחרו את הדרך שמדברת אליכם והתחילו בצעד קטן.</p>
+        <a class="button button-light" href="#fit">למציאת הדרך המתאימה</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="/" aria-label="CareIL דף הבית"><span class="brand-mark" aria-hidden="true">✦</span><span>CareIL</span></a>
+    <p>טיפול, נשימה, מיינדפולנס וכלים חכמים לניהול הקליניקה.</p>
+    <p class="copyright">© CareIL</p>
+  </footer>
+</body>
+</html>

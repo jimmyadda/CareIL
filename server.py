@@ -25,8 +25,23 @@ import datetime
 import uuid
 import hashlib
 import re
+import urllib.parse
 import urllib.error
 import urllib.request
+import urllib.parse
+from package.store import (
+    StoreError,
+    add_pickup_location as add_store_pickup_location,
+    add_product as add_store_product,
+    admin_products as list_admin_store_products,
+    create_order as create_store_order,
+    find_product as find_store_product,
+    order_by_token_hash as find_store_order_by_token_hash,
+    pickup_locations as list_store_pickup_locations,
+    public_products as list_public_store_products,
+    save_checkout as save_store_checkout,
+)
+
 from werkzeug.utils import secure_filename
 from werkzeug.middleware.proxy_fix import ProxyFix
 from flask_restful import Resource, Api
@@ -433,31 +448,97 @@ def close_db(exception=None):
 
 
 #region index,login,register
+# @app.route("/")
+# def index_page():
+#     if not flask_login.current_user.is_authenticated:
+#         return render_template('landing.html', lang='en', t=LANDING_CONTENT['en'])
+#     logger.info(str(flask_login.current_user.get_dict()) + " Has Logged in")
+#     user = flask_login.current_user.get_dict()
+#     apps = Appointments()
+#     appointments = apps.get()
+#     plan = _account_plan(user['client_key'], user['userid'])
+#     calendar_connected = (
+#         bool(google_calendar_connection_status(user['client_key'], user['userid']))
+#         if google_calendar_is_configured() else False
+#     )
+#     return render_template(
+#         '/index.html', Translate_data=Translate_data, user=user,
+#         appointments=appointments, demo=session.get('client_key', '').startswith('demo_'),
+#         account_plan=plan, google_calendar_connected=calendar_connected
+#     )
+
+# @app.route("/he")
+# def landing_hebrew_page():
+#     if flask_login.current_user.is_authenticated:
+#         return redirect('/')
+#     return render_template('landing.html', lang='he', t=LANDING_CONTENT['he'])
+#region index,login,register
+
 @app.route("/")
+@app.route("/he")
+@app.route("/home.html")
+def home_page():
+    return render_template(
+        'home.html',
+        lang='he',
+        breathe_available=any(
+            rule.rule == '/breathe'
+            for rule in app.url_map.iter_rules()
+        )
+    )
+
+@app.route('/he/Info/about')
+def about_page():
+    return render_template('about.html')
+
+
+@app.route("/app")
+@app.route("/index.html")
 def index_page():
     if not flask_login.current_user.is_authenticated:
-        return render_template('landing.html', lang='en', t=LANDING_CONTENT['en'])
-    logger.info(str(flask_login.current_user.get_dict()) + " Has Logged in")
+        lang = 'he' if request.args.get('lang') == 'he' else 'en'
+        return render_template(
+            'landing.html',
+            lang=lang,
+            t=LANDING_CONTENT[lang]
+        )
+
     user = flask_login.current_user.get_dict()
+    logger.info(str(user) + " Has Logged in")
+
     apps = Appointments()
     appointments = apps.get()
     plan = _account_plan(user['client_key'], user['userid'])
+
     calendar_connected = (
-        bool(google_calendar_connection_status(user['client_key'], user['userid']))
+        bool(google_calendar_connection_status(
+            user['client_key'],
+            user['userid']
+        ))
         if google_calendar_is_configured() else False
     )
+
     return render_template(
-        '/index.html', Translate_data=Translate_data, user=user,
-        appointments=appointments, demo=session.get('client_key', '').startswith('demo_'),
-        account_plan=plan, google_calendar_connected=calendar_connected
+        'index.html',
+        Translate_data=Translate_data,
+        user=user,
+        appointments=appointments,
+        demo=session.get('client_key', '').startswith('demo_'),
+        account_plan=plan,
+        google_calendar_connected=calendar_connected
     )
 
-@app.route("/he")
+
+@app.route("/he/app")
 def landing_hebrew_page():
     if flask_login.current_user.is_authenticated:
-        return redirect('/')
-    return render_template('landing.html', lang='he', t=LANDING_CONTENT['he'])
+        return redirect(url_for('index_page'))
 
+    return render_template(
+        'landing.html',
+        lang='he',
+        t=LANDING_CONTENT['he']
+    )
 
 @app.route('/plans')
 @app.route('/he/plans')
@@ -3608,6 +3689,318 @@ def send_login_verification_code(email, verification_code):
         return False
 
 
+@app.route('/Info/skillgroup')
+@app.route('/he/Info/skillgroup')
+@app.route('/info/skillgroup')
+@app.route('/he/info/skillgroup')
+def skillgroup_info_page():
+    return render_template('skillgroup.html')
+
+
+@app.route('/Info/skillgroup/social-skills')
+@app.route('/he/Info/skillgroup/social-skills')
+def social_skills_group_page():
+    return render_template('skillgroup_social_skills.html')
+
+
+   
+# region Breathing exercise routes  
+#Main page for breathing exercise
+@app.route("/breathe", methods=["GET"])
+def breathe():
+    return render_template("breathe.html")
+
+
+#excercise page for breathing exercise
+@app.route("/breathe/night-wave", methods=["GET"])
+def night_wave():
+    return render_template("night_wave.html")
+
+@app.route("/breathe/body-journey", methods=["GET"])
+def body_journey():
+    return render_template("body_journey.html")
+
+@app.route("/breathe/dim-room", methods=["GET"])
+def dim_room():
+    return render_template("dim_room.html")
+
+
+@app.route("/breathe/star-breathing", methods=["GET"])
+def star_breathing():
+    return render_template("star_breathing.html")
+
+
+@app.route("/breathe/quiet-point", methods=["GET"])
+def quiet_point():
+    return render_template("quiet_point.html")
+
+
+@app.route("/breathe/three-things-here", methods=["GET"])
+def three_things_here():
+    return render_template("three_things_here.html")
+
+
+@app.route("/breathe/breathing-word", methods=["GET"])
+def breathing_word():
+    return render_template("breathing_word.html")
+
+
+@app.route("/breathe/breath-line", methods=["GET"])
+def breath_line():
+    return render_template("breath_line.html")    
+
+
+@app.route('/here-and-now')
+def here_and_now():
+    return render_template('here_and_now.html')
+
+
+@app.route('/passing-clouds')
+def passing_clouds():
+    return render_template('passing_clouds.html')
+
+#endregion
+
+#region therapy pages routes
+
+@app.route('/individual-therapy')
+def individual_therapy():
+    return render_template('individual-therapy.html')
+
+@app.route('/parent-child-therapy')
+def parent_child_therapy():
+    return render_template('parent-child-therapy.html')
+#endpoint for home page
+
+
+# region Shop 
+
+
+# 2. Add below _central_database(). There is no SQL in these routes.
+def _shop_csrf_token():
+    if not session.get('shop_csrf'):
+        session['shop_csrf'] = secrets.token_urlsafe(32)
+    return session['shop_csrf']
+
+
+def _store_admin_csrf_token():
+    if not session.get('store_admin_csrf'):
+        session['store_admin_csrf'] = secrets.token_urlsafe(32)
+    return session['store_admin_csrf']
+
+
+def _morning_json(url, *, payload=None, token=None, method='GET'):
+    body = json.dumps(payload).encode('utf-8') if payload is not None else None
+    headers = {'Accept': 'application/json', 'Content-Type': 'application/json'}
+    if token:
+        headers['Authorization'] = 'Bearer ' + token
+    api_request = urllib.request.Request(url, data=body, headers=headers, method=method)
+    try:
+        with urllib.request.urlopen(api_request, timeout=30) as response:
+            raw = response.read().decode('utf-8')
+            result = json.loads(raw) if raw else {}
+    except urllib.error.HTTPError as error:
+        detail = error.read().decode('utf-8', errors='replace')
+        raise RuntimeError(f'Morning API returned {error.code}: {detail}') from error
+    if result.get('success') is False or result.get('errorCode'):
+        message = result.get('errorDescription') or result.get('errorMessage') or result
+        raise RuntimeError(f'Morning payment error: {message}')
+    return result
+
+
+def _morning_billing_token():
+    client_id = os.environ.get('MORNING_CLIENT_ID', '').strip()
+    client_secret = (os.environ.get('MORNING_BILLING_CLIENT_SECRET', '').strip()
+                     or os.environ.get('MORNING_CLIENT_SECRET', '').strip())
+    if not client_id or not client_secret:
+        raise RuntimeError('Morning billing credentials are not configured.')
+    result = _morning_json(
+        'https://api.morning.co/idp/v1/oauth/token', method='POST',
+        payload={'grant_type': 'client_credentials', 'client_id': client_id,
+                 'client_secret': client_secret})
+    if not result.get('accessToken'):
+        raise RuntimeError('Morning did not return an access token.')
+    return result['accessToken']
+
+
+def _morning_payment_plugin(token):
+    configured = os.environ.get('MORNING_PAYMENT_PLUGIN_ID', '').strip()
+    if configured:
+        return configured
+    result = _morning_json(
+        'https://api.greeninvoice.co.il/api/v1/documents/info?type=400', token=token)
+    plugins = result.get('paymentPlugins') or []
+    if not plugins or not plugins[0].get('id'):
+        raise RuntimeError('Morning did not return an active payment plugin.')
+    return plugins[0]['id']
+
+
+@app.route('/careil-admin/store-products', methods=['GET', 'POST'])
+@flask_login.login_required
+def careil_store_products():
+    if not _careil_owner():
+        abort(403)
+    message = request.args.get('message', '')
+    error = ''
+    conn = _central_database()
+    try:
+        if request.method == 'POST':
+            supplied = request.form.get('csrf_token', '')
+            expected = session.get('store_admin_csrf', '')
+            if not expected or not hmac.compare_digest(supplied, expected):
+                abort(400)
+            try:
+                add_store_product(conn, request.form)
+                session['store_admin_csrf'] = secrets.token_urlsafe(32)
+                return redirect(url_for(
+                    'careil_store_products', message='המוצר נשמר בהצלחה.'))
+            except StoreError as store_error:
+                error = str(store_error)
+        products = list_admin_store_products(conn)
+        pickup_locations = list_store_pickup_locations(conn, active_only=False)
+    finally:
+        conn.close()
+    return render_template(
+        'store-products-admin.html', products=products,
+        pickup_locations=pickup_locations,
+        csrf_token=_store_admin_csrf_token(), message=message, error=error)
+
+
+@app.post('/careil-admin/store-pickup-locations')
+@flask_login.login_required
+def careil_store_pickup_locations():
+    if not _careil_owner():
+        abort(403)
+    supplied = request.form.get('csrf_token', '')
+    expected = session.get('store_admin_csrf', '')
+    if not expected or not hmac.compare_digest(supplied, expected):
+        abort(400)
+    conn = _central_database()
+    try:
+        add_store_pickup_location(conn, request.form)
+        session['store_admin_csrf'] = secrets.token_urlsafe(32)
+        return redirect(url_for('careil_store_products', message='נקודת האיסוף נשמרה בהצלחה.'))
+    except StoreError as error:
+        return redirect(url_for('careil_store_products', message=str(error)))
+    finally:
+        conn.close()
+
+
+@app.route('/shop')
+@app.route('/he/shop')
+def shop_page():
+    conn = _central_database()
+    try:
+        products = list_public_store_products(conn)
+        pickup_locations = list_store_pickup_locations(conn)
+    finally:
+        conn.close()
+    public_products = {
+        item['code']: {'name': item['name'], 'kind': item['kind'],
+                       'subtotal': item['subtotal'], 'total': item['total']}
+        for item in products
+    }
+    return render_template(
+        'shop.html', products=products, pickup_locations=pickup_locations,
+        csrf_token=_shop_csrf_token(),
+        products_json=json.dumps(public_products, ensure_ascii=False),
+        alert=request.args.get('error', ''))
+
+
+@app.post('/he/shop/checkout')
+def shop_checkout():
+    supplied = request.form.get('csrf_token', '')
+    expected = session.get('shop_csrf', '')
+    if not expected or not hmac.compare_digest(supplied, expected):
+        abort(400)
+    conn = _central_database()
+    try:
+        product = find_store_product(
+            conn, request.form.get('product_code'),
+            include_private=bool(flask_login.current_user.is_authenticated and _careil_owner()))
+        if not product:
+            abort(400)
+        full_name = ' '.join(filter(None, (
+            request.form.get('first_name', '').strip(),
+            request.form.get('last_name', '').strip())))
+        customer = {
+            'full_name': full_name,
+            'email': request.form.get('email', '').strip().lower(),
+            'phone': request.form.get('phone', '').strip(),
+            'address': request.form.get('address', '').strip(),
+            'city': request.form.get('city', '').strip(),
+            'postal_code': request.form.get('postal_code', '').strip(),
+        }
+        fulfillment_method = request.form.get('fulfillment_method', 'delivery')
+        if (not customer['full_name'] or not customer['email'] or
+                not customer['phone'] or request.form.get('accept_terms') != 'yes'):
+            raise StoreError('נא למלא את כל שדות החובה.')
+        if product['kind'] == 'physical' and fulfillment_method == 'delivery' and (
+                not customer['address'] or not customer['city']):
+            raise StoreError('נא למלא כתובת למשלוח.')
+
+        public_token = secrets.token_urlsafe(32)
+        public_hash = hashlib.sha256(public_token.encode()).hexdigest()
+        order = create_store_order(
+            conn, token_hash=public_hash, product=product, customer=customer,
+            fulfillment_method=fulfillment_method,
+            pickup_location_id=request.form.get('pickup_location_id'))
+        order_id = order['order_id']
+
+        morning_token = _morning_billing_token()
+        payment = _morning_json(
+            'https://api.greeninvoice.co.il/api/v1/payments/form', method='POST',
+            token=morning_token,
+            payload={
+                'type': 400, 'description': f'CareIL order #{order_id}',
+                'amount': order['total'], 'currency': order['currency'],
+                'lang': 'he', 'vatType': 2,
+                'pluginId': _morning_payment_plugin(morning_token),
+                'group': 100, 'maxPayments': 1,
+                'client': {
+                    'name': customer['full_name'], 'emails': [customer['email']],
+                    'phone': customer['phone'],
+                    'address': ', '.join(filter(None, (
+                        customer['address'], customer['city'], customer['postal_code']))),
+                    'country': 'IL', 'add': False},
+                'income': order['income'],
+                'successUrl': url_for(
+                    'shop_payment_return', public_token=public_token, _external=True),
+                'failureUrl': url_for(
+                    'shop_page', error='התשלום לא הושלם.', _external=True),
+                'custom': str(order_id),
+            })
+        checkout_url = payment.get('url')
+        if not checkout_url:
+            raise RuntimeError('Morning did not return a checkout URL.')
+        save_store_checkout(
+            conn, order_id=order_id,
+            provider_session_id=str(payment.get('id') or ''),
+            checkout_url=checkout_url)
+        return redirect(checkout_url, code=303)
+    except StoreError as error:
+        return redirect('/he/shop?error=' + urllib.parse.quote(str(error)))
+    except Exception:
+        current_app.logger.exception('Could not create Morning checkout')
+        return redirect('/he/shop?error=' + urllib.parse.quote(
+            'לא ניתן לפתוח את התשלום כרגע. אפשר לנסות שוב בעוד מספר דקות.'))
+    finally:
+        conn.close()
+
+
+@app.get('/he/shop/payment-return/<public_token>')
+def shop_payment_return(public_token):
+    token_hash = hashlib.sha256(public_token.encode()).hexdigest()
+    conn = _central_database()
+    try:
+        order = find_store_order_by_token_hash(conn, token_hash)
+    finally:
+        conn.close()
+    if not order:
+        abort(404)
+    return render_template('shop-payment-return.html', order=order)
+
+# endregion Shop
 if __name__ == "__main__":
     app.run(
         host=Globalsetting.get("host", "127.0.0.1"),
