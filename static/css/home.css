@@ -664,4 +664,16 @@ h3 {
   .section {
     padding-block: 30px;
   }
+
+  .clinic-login,
+.clinic-login:visited,
+.clinic-login:hover,
+.clinic-login:focus-visible {
+    color: #ffffff !important;
+    text-decoration: none;
+}
+
+.clinic-login:hover {
+    background-color: #174633;
+}
 }
