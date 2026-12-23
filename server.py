@@ -3689,19 +3689,13 @@ def send_login_verification_code(email, verification_code):
         return False
 
 
-@app.route('/Info/skillgroup')
-@app.route('/he/Info/skillgroup')
-@app.route('/info/skillgroup')
-@app.route('/he/info/skillgroup')
-def skillgroup_info_page():
-    return render_template('skillgroup.html')
-
 
 @app.route('/Info/skillgroup/social-skills')
 @app.route('/he/Info/skillgroup/social-skills')
+@app.route('/info/skillgroup/social-skills')
+@app.route('/he/info/skillgroup/social-skills')
 def social_skills_group_page():
     return render_template('skillgroup_social_skills.html')
-
 
    
 # region Breathing exercise routes  
