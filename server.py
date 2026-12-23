@@ -3948,7 +3948,7 @@ def shop_checkout():
             payload={
                 'type': 400, 'description': f'CareIL order #{order_id}',
                 'amount': order['total'], 'currency': order['currency'],
-                'lang': 'he', 'vatType': 2,
+                'lang': 'he', 'vatType': 1,
                 'pluginId': _morning_payment_plugin(morning_token),
                 'group': 100, 'maxPayments': 1,
                 'client': {
@@ -3957,7 +3957,10 @@ def shop_checkout():
                     'address': ', '.join(filter(None, (
                         customer['address'], customer['city'], customer['postal_code']))),
                     'country': 'IL', 'add': False},
-                'income': order['income'],
+                'income': [
+                    {**item, 'vatType': 2}
+                    for item in order['income']
+                ],
                 'successUrl': url_for(
                     'shop_payment_return', public_token=public_token, _external=True),
                 'failureUrl': url_for(

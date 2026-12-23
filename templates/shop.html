@@ -6,7 +6,8 @@
   <title>רכישה | CareIL</title>
   <meta name="description" content="רכישת ערכת רגע לנשום או רישיון שנתי למערכת CareIL.">
   <link rel="icon" href="/static/favicon.ico">
-  <link rel="stylesheet" href="/static/css/shop.css?v=1">
+<link rel="stylesheet" href="/static/css/public-fonts.css">
+<link rel="stylesheet" href="/static/css/shop.css?v=2">
 </head>
 <body>
   <header class="shop-header">
@@ -22,8 +23,10 @@
     {% if alert %}<div class="alert" role="alert">{{ alert }}</div>{% endif %}
     <section class="product-grid" aria-label="מוצרים לרכישה">
       <article class="product-card kit-card">
-        <div class="product-image"><img src="/static/images/breathe/breathing-kit.webp" alt="ערכת רגע לנשום באריזתה"></div>
-        <div class="product-content">
+<div class="product-image">
+  <img src="{{ url_for('static', filename='img/KitExample.webp') }}"
+       alt="ערכת רגע לנשום באריזתה">
+</div>        <div class="product-content">
           <span class="product-type">ערכה פיזית</span><h2>ערכת „רגע לנשום”</h2>
           <p>ערכת נשימה ומיינדפולנס הכוללת מנורת נשימה וכרטיסיות תרגול.</p>
           <ul><li>מחיר הערכה: 159 ₪</li><li>משלוח בישראל: 35 ₪</li><li>איסוף עצמי מעתלית: ללא עלות</li></ul>
