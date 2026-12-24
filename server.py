@@ -3764,6 +3764,12 @@ def individual_therapy():
 @app.route('/parent-child-therapy')
 def parent_child_therapy():
     return render_template('parent-child-therapy.html')
+
+@app.route('/he/breathing-kit')
+def breathing_kit():
+    return render_template('breathing_kit.html')
+
+
 #endpoint for home page
 
 
@@ -4047,6 +4053,8 @@ def shop_payment_return(public_token):
     return render_template('shop-payment-return.html', order=order)
 
 # endregion Shop
+
+
 if __name__ == "__main__":
     app.run(
         host=Globalsetting.get("host", "127.0.0.1"),

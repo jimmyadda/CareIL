@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="רגע לנשום מבית CareIL: ערכת נשימה ומיינדפולנס הכוללת מנורת נשימה מודרכת ו-20 כרטיסיות מאוירות לרוגע, ויסות ונוכחות.">
+  <title>רגע לנשום | ערכת נשימה ומיינדפולנס | CareIL</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/public-fonts.css') }}">
+  <style>
+    :root {
+      --forest: #215b43;
+      --forest-dark: #174633;
+      --cream: #fffaf1;
+      --cream-deep: #f8efdf;
+      --paper: #fffdf8;
+      --mint: #e5f2eb;
+      --peach: #fbe7db;
+      --ink: #2e4037;
+      --muted: #637168;
+      --line: rgba(33,91,67,.14);
+      --shadow: 0 18px 48px rgba(47,67,55,.09);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body { margin: 0; color: var(--ink); background: var(--cream); font-family: var(--careil-public-font, Heebo, Arial, sans-serif); font-size: 16px; line-height: 1.7; }
+    a { color: inherit; }
+    button { font: inherit; cursor: pointer; }
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #9bbf9a; outline-offset: 4px; }
+    h1,h2,h3,p { margin: 0; }
+    h1,h2,h3 { color: var(--forest); line-height: 1.25; }
+    img { display: block; max-width: 100%; height: auto; }
+    .skip-link { position: fixed; top: 8px; right: 8px; z-index: 100; background: var(--paper); padding: 10px 18px; transform: translateY(-150%); }
+    .skip-link:focus { transform: translateY(0); }
+    .site-header { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--line); background: rgba(255,253,248,.97); }
+    .nav { width: min(1180px, calc(100% - 40px)); min-height: 72px; margin-inline: auto; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+    .brand { color: var(--forest); font-weight: 700; font-size: 1.4rem; text-decoration: none; letter-spacing: -.03em; direction: ltr; }
+    .nav-links { display: flex; align-items: center; gap: clamp(12px, 3vw, 32px); flex-wrap: wrap; }
+    .nav-links a { text-decoration: none; color: var(--forest); font-size: .95rem; }
+    .nav-links a:hover { text-decoration: underline; }
+    .kit-main { width: min(1180px, calc(100% - 40px)); margin: 0 auto; padding: 22px 0 64px; }
+    .breadcrumb { margin: 0 0 18px; color: var(--muted); font-size: .9rem; }
+    .breadcrumb a { color: var(--forest); }
+    .hero { display: grid; grid-template-columns: 1fr 1.04fr; gap: clamp(26px, 5vw, 70px); align-items: center; background: var(--cream-deep); border-radius: 32px; padding: clamp(24px, 5vw, 58px); }
+    .hero-copy { min-width: 0; }
+    .eyebrow { color: var(--muted); margin-bottom: 12px; font-weight: 600; }
+    .hero h1 { font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 700; margin-bottom: 10px; }
+    .hero-subtitle { font-size: clamp(1.2rem, 2vw, 1.5rem); color: var(--forest); line-height: 1.5; margin-bottom: 20px; }
+    .hero-copy .lead { color: var(--muted); max-width: 520px; font-size: 1.08rem; }
+    .hero-copy .lead + .lead { margin-top: 12px; }
+    .hero-media { overflow: hidden; min-width: 0; }
+    .hero-media img { width: 100%; aspect-ratio: 3/2; object-fit: cover; border-radius: 24px; box-shadow: var(--shadow); }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 24px; }
+    .kit-btn { display: inline-flex; justify-content: center; align-items: center; gap: 8px; min-height: 46px; padding: 10px 23px; border-radius: 999px; border: 1px solid transparent; font-weight: 700; text-decoration: none; text-align: center; transition: background .2s, color .2s; }
+    .kit-btn.primary, .kit-btn.primary:visited { background: var(--forest); color: #fff !important; }
+    .kit-btn.primary:hover { background: var(--forest-dark); color: #fff !important; }
+    .kit-btn.secondary, .kit-btn.secondary:visited { color: var(--forest); border-color: var(--line); background: transparent; }
+    .kit-btn.secondary:hover { background: rgba(255,255,255,.65); }
+    .purchase-note { margin-top: 10px; color: var(--muted); font-size: .89rem; }
+    .section { margin: 52px auto 0; }
+    .section-title { font-size: clamp(1.7rem, 3.1vw, 2.4rem); margin-bottom: 10px; }
+    .section-intro { color: var(--muted); max-width: 700px; margin-bottom: 22px; }
+    .section-center { text-align: center; }
+    .section-center .section-intro { margin-inline: auto; }
+    .contents { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; }
+    .content-panel { padding: clamp(22px,4vw,34px); border-radius: 24px; background: var(--mint); min-width: 0; }
+    .content-panel:nth-child(2) { background: var(--peach); }
+    .content-panel h3 { font-size: 1.5rem; margin-bottom: 12px; }
+    .content-panel p { color: #53645a; }
+    .content-panel p + p { margin-top: 10px; }
+    .phase-list { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; margin-top: 20px; }
+    .phase { display: flex; align-items: center; flex-direction: column; gap: 5px; text-align: center; line-height: 1.4; color: var(--forest-dark); }
+    .phase-dot { width: 42px; height: 42px; border-radius: 50%; box-shadow: inset 0 4px 12px rgba(255,255,255,.65), 0 4px 14px rgba(46,64,55,.10); }
+    .phase-dot.green { background: #a4c877; }
+    .phase-dot.purple { background: #b9acd9; }
+    .phase-dot.blue { background: #9ccfe0; }
+    .phase span:last-child { font-size: .85rem; color: #53645a; }
+    .card-count { color: var(--forest); margin-top: 18px; font-size: 1.1rem; font-weight: 700; }
+    .how { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; margin-top: 22px; }
+    .how article { border-top: 1px solid var(--line); padding: 18px 10px 0 4px; }
+    .how h3 { font-size: 1.25rem; margin-bottom: 8px; }
+    .how p { color: var(--muted); }
+    .together { background: var(--paper); border: 1px solid var(--line); border-radius: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px,4vw,45px); padding: clamp(22px,4vw,40px); }
+    .together h2 { font-size: 1.55rem; margin-bottom: 12px; }
+    .together p { color: var(--muted); }
+    .together ul { margin: 0; padding-right: 20px; color: var(--muted); }
+    .together li + li { margin-top: 6px; }
+    .brochure { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 10px 0; }
+    .brochure summary { padding: 13px 4px; cursor: pointer; color: var(--forest); font-weight: 600; }
+    .brochure-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; max-width: 730px; margin: 10px auto 20px; }
+    .brochure-grid figure { margin: 0; min-width: 0; }
+    .brochure-grid a { display: block; }
+    .brochure-grid img { width: 100%; aspect-ratio: 3/4; object-fit: contain; background: var(--paper); border-radius: 16px; border: 1px solid var(--line); }
+    .brochure-grid figcaption { text-align: center; margin-top: 8px; color: var(--muted); font-size: .9rem; }
+    .closing { margin-top: 48px; padding: clamp(25px,5vw,46px); border-radius: 28px; background: var(--cream-deep); text-align: center; }
+    .closing h2 { font-size: clamp(1.6rem,3vw,2.2rem); margin-bottom: 9px; }
+    .closing p { max-width: 640px; margin-inline: auto; color: var(--muted); }
+    .closing .actions { justify-content: center; }
+    .credit { font-size: .93rem; text-align: center; color: var(--muted); margin-top: 20px; }
+    .site-footer { text-align: center; border-top: 1px solid var(--line); padding: 25px 16px; color: var(--muted); background: var(--paper); font-size: .9rem; }
+    .site-footer a { color: var(--forest); text-decoration: none; }
+    @media (max-width: 760px) {
+      .nav { width: calc(100% - 28px); gap: 12px; min-height: 62px; }
+      .nav-links { gap: 12px; }
+      .nav-links a { font-size: .86rem; }
+      .kit-main { width: calc(100% - 24px); padding-top: 16px; padding-bottom: 34px; }
+      .hero { grid-template-columns: 1fr; border-radius: 24px; padding: 22px; gap: 24px; }
+      .hero-media { grid-row: 1; }
+      .hero-media img { border-radius: 17px; }
+      .hero h1 { font-size: 2.4rem; }
+      .hero-copy .lead { font-size: 1rem; }
+      .section { margin-top: 36px; }
+      .contents, .how, .together { grid-template-columns: 1fr; }
+      .together { gap: 22px; }
+      .brochure-grid { gap: 10px; }
+      .closing { margin-top: 36px; }
+    }
+    @media (max-width: 380px) {
+      .nav { gap: 8px; }
+      .nav-links { gap: 8px; }
+      .nav-links a { font-size: .78rem; }
+      .hero { padding: 17px; }
+      .hero .actions { flex-direction: column; align-items: stretch; }
+      .brochure-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">דלגו לתוכן</a>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="ניווט ראשי">
+      <a href="/he" class="brand" aria-label="CareIL – עמוד הבית">CareIL</a>
+      <div class="nav-links">
+        <a href="/he">עמוד הבית</a>
+        <a href="/breathe">תרגילי נשימה</a>
+        <a href="/he/shop">חנות</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="kit-main" id="main">
+    <p class="breadcrumb"><a href="/he">עמוד הבית</a> / רגע לנשום</p>
+
+    <section class="hero" aria-labelledby="kit-title">
+      <div class="hero-copy">
+        <p class="eyebrow">ערכת נשימה ומיינדפולנס</p>
+        <h1 id="kit-title">רגע לנשום</h1>
+        <p class="hero-subtitle">לרוגע, ויסות ונוכחות</p>
+        <p class="lead">לפעמים כל מה שצריך הוא לעצור לרגע, לנשום ולהפנות את תשומת הלב למה שקורה כאן ועכשיו.</p>
+        <p class="lead">ערכת ״רגע לנשום״ משלבת מנורת נשימה מודרכת וכרטיסיות מאוירות לתרגול נשימה ומיינדפולנס. היא מזמינה ילדים ומבוגרים ליצור רגעים של הקשבה, רוגע וחיבור בתוך שגרת היום, לבד או ביחד.</p>
+        <div class="actions">
+          <a class="kit-btn primary" href="/he/shop">לרכישת הערכה <span aria-hidden="true">←</span></a>
+          <a class="kit-btn secondary" href="#inside">מה בערכה?</a>
+        </div>
+        <p class="purchase-note">פרטי המחיר, המשלוח והאיסוף העצמי מוצגים בחנות.</p>
+      </div>
+
+      <div class="hero-media">
+        <img src="{{ url_for('static', filename='img/KitExample.webp') }}"
+             alt="ערכת רגע לנשום באריזת מתנה, עם מנורת נשימה, חפיסת כרטיסיות ועלון הדרכה"
+             width="2048" height="1365" fetchpriority="high">
+      </div>
+    </section>
+
+    <section class="section" id="inside" aria-labelledby="inside-title">
+      <div class="section-center">
+        <h2 class="section-title" id="inside-title">מה מחכה בתוך המארז?</h2>
+        <p class="section-intro">שני כלים משלימים, שאפשר לשלב יחד או לתרגל באמצעות כל אחד מהם בנפרד.</p>
+      </div>
+      <div class="contents">
+        <article class="content-panel">
+          <h3>מנורת נשימה מודרכת</h3>
+          <p>מנורה המכוונת את תשומת הלב אל הנשימה באמצעות אור מתחלף. האור מלווה את שלבי התרגול בקצב 4-7-8.</p>
+          <div class="phase-list" aria-label="שלבי הנשימה">
+            <div class="phase"><span class="phase-dot green" aria-hidden="true"></span><strong>שאיפה</strong><span>4 שניות · ירוק</span></div>
+            <div class="phase"><span class="phase-dot purple" aria-hidden="true"></span><strong>שהייה</strong><span>7 שניות · סגול</span></div>
+            <div class="phase"><span class="phase-dot blue" aria-hidden="true"></span><strong>נשיפה</strong><span>8 שניות · כחול</span></div>
+          </div>
+          <p style="margin-top:16px;font-size:.9rem">תרגלו בעדינות, ללא מאמץ ובקצב שנעים לכם. אין חובה להשלים את כל השלבים.</p>
+        </article>
+
+        <article class="content-panel">
+          <h3>כרטיסיות נשימה ומיינדפולנס</h3>
+          <p>20 כרטיסיות מאוירות עם תרגולים פשוטים ונגישים של נשימה, קשיבות, מודעות לגוף, קרקוע ומגע מרגיע.</p>
+          <p>אפשר לבחור בכל פעם כרטיס שמתאים לתחושה, למצב או לצורך שעולה באותו רגע, ולתרגל לבד או ביחד.</p>
+          <p class="card-count">20 כרטיסיות בגודל 8 × 10 ס״מ</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="how-title">
+      <div class="section-center">
+        <h2 class="section-title" id="how-title">איך משתמשים בערכה?</h2>
+        <p class="section-intro">אפשר להתחיל ברגע קצר אחד, בלי צורך בניסיון קודם.</p>
+      </div>
+      <div class="how">
+        <article>
+          <h3>בוחרים קלף</h3>
+          <p>בוחרים קלף שמתאים למה שמרגישים או תרגיל שמסקרן אותנו, ומתרגלים לפי ההנחיה המאוירת.</p>
+        </article>
+        <article>
+          <h3>נושמים עם האור</h3>
+          <p>לוחצים על כפתור המנורה ועוקבים אחר הצבעים המתחלפים. מאפשרים לנשימה להיות נעימה וטבעית.</p>
+        </article>
+        <article>
+          <h3>לוקחים רגע לעצמנו</h3>
+          <p>שמים לב לתחושות בגוף ולמה שקורה סביבנו. אפשר להמשיך, לעצור או לבחור בתרגיל אחר.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section together" aria-label="למי ומתי מתאימה הערכה">
+      <div>
+        <h2>למי מתאימה הערכה?</h2>
+        <ul>
+          <li>לילדים, לבני נוער ולמבוגרים, בהתאמה אישית.</li>
+          <li>להורים המעוניינים ליצור רגע של תרגול משותף עם ילדיהם.</li>
+          <li>למטפלות, למטפלים ולצוותים חינוכיים.</li>
+          <li>לכל מי שרוצה לעצור לרגע בתוך שגרת היום.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>מתי אפשר לתרגל?</h2>
+        <ul>
+          <li>בבוקר או לפני השינה.</li>
+          <li>לפני משימה הדורשת ריכוז.</li>
+          <li>במעבר בין פעילויות או ברגעים של עומס.</li>
+          <li>בבית, בקליניקה, בעבודה או במסגרת החינוכית.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-label="עלון הדרכה לערכה">
+      <details class="brochure">
+        <summary>הצצה לעלון ההדרכה המצורף לערכה</summary>
+        <div class="brochure-grid">
+          <figure>
+            <a href="{{ url_for('static', filename='img/card_front_clean.webp') }}" target="_blank" rel="noopener" aria-label="פתיחת צד המארז של העלון בגודל מלא">
+              <img src="{{ url_for('static', filename='img/card_front_clean.webp') }}"
+                   loading="lazy" width="864" height="1152" alt="עלון רגע לנשום – מה מחכה במארז">
+            </a>
+            <figcaption>מה מחכה במארז?</figcaption>
+          </figure>
+          <figure>
+            <a href="{{ url_for('static', filename='img/card_back_clean.webp') }}" target="_blank" rel="noopener" aria-label="פתיחת צד ההדרכה של העלון בגודל מלא">
+              <img src="{{ url_for('static', filename='img/card_back_clean.webp') }}"
+                   loading="lazy" width="864" height="1152" alt="עלון רגע לנשום – איך משתמשים בערכה">
+            </a>
+            <figcaption>איך משתמשים בערכה?</figcaption>
+          </figure>
+        </div>
+      </details>
+    </section>
+
+    <section class="closing" aria-labelledby="closing-title">
+      <h2 id="closing-title">להכניס רגע של נשימה ליום שלכם</h2>
+      <p>לצד הערכה, אפשר ליהנות מתרגילי נשימה ומיינדפולנס אינטראקטיביים באתר CareIL, בכל זמן ובכל מקום.</p>
+      <div class="actions">
+        <a class="kit-btn primary" href="/he/shop">לרכישת הערכה <span aria-hidden="true">←</span></a>
+        <a class="kit-btn secondary" href="/breathe">לתרגולים האינטראקטיביים</a>
+      </div>
+    </section>
+
+    <p class="credit">פותח על ידי קארין עדה, מטפלת רגשית באמצעות אמנויות (M.A).</p>
+  </main>
+
+  <footer class="site-footer"><a href="/he">CareIL</a> · רגע לנשום</footer>
+</body>
+</html>
