@@ -7,7 +7,7 @@
   <meta name="description" content="רכישת ערכת רגע לנשום או רישיון שנתי למערכת CareIL.">
   <link rel="icon" href="/static/favicon.ico">
 <link rel="stylesheet" href="/static/css/public-fonts.css">
-<link rel="stylesheet" href="/static/css/shop.css?v=2">
+<link rel="stylesheet" href="/static/css/shop.css?v=3">
 </head>
 <body>
   <header class="shop-header">
@@ -29,7 +29,7 @@
 </div>        <div class="product-content">
           <span class="product-type">ערכה פיזית</span><h2>ערכת „רגע לנשום”</h2>
           <p>ערכת נשימה ומיינדפולנס הכוללת מנורת נשימה וכרטיסיות תרגול.</p>
-          <ul><li>מחיר הערכה: 159 ₪</li><li>משלוח בישראל: 35 ₪</li><li>איסוף עצמי מעתלית: ללא עלות</li></ul>
+          <ul><li>מחיר הערכה: 159 ₪</li><li>משלוח בישראל: 35 ₪</li><li>איסוף עצמי: חינם</li></ul>
           <div class="price-row"><strong>החל מ־159 ₪</strong><span>לפי אופן המסירה</span></div>
           <button type="button" class="buy-button" data-product="breathing-kit">לרכישת הערכה</button>
         </div>
@@ -54,6 +54,43 @@
         </div>
       </article>
     </section>
+
+    {% if is_owner and test_product %}
+<section class="admin-test-section">
+
+    <article class="product-card test-card">
+
+        <div class="product-content">
+
+            <span class="test-badge">
+                🔒 למנהל בלבד
+            </span>
+
+            <h2>בדיקת סליקה</h2>
+
+            <p>
+                מוצר פרטי לבדיקת תהליך הרכישה,
+                הסליקה והפקת הקבלה.
+            </p>
+
+            <div class="price-row">
+                <strong>{{ '%g'|format(test_product.total) }} ₪</strong>
+                <span>תשלום חד־פעמי</span>
+            </div>
+
+            <button type="button"
+                    class="buy-button"
+                    data-product="payment-test">
+                ביצוע תשלום ניסיון
+            </button>
+
+        </div>
+
+    </article>
+
+</section>
+{% endif %}
+
   </main>
   <dialog id="checkout-dialog">
     <button class="dialog-close" type="button" aria-label="סגירה">×</button>

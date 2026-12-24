@@ -3883,22 +3883,71 @@ def careil_store_pickup_locations():
 @app.route('/shop')
 @app.route('/he/shop')
 def shop_page():
+    test_product = None
+
+    is_owner = bool(
+        flask_login.current_user.is_authenticated
+        and _careil_owner()
+    )
+
     conn = _central_database()
+
     try:
         products = list_public_store_products(conn)
         pickup_locations = list_store_pickup_locations(conn)
+
+        if is_owner:
+            product = find_store_product(
+                conn,
+                'payment-test',
+                include_private=True
+            )
+
+            if product and product['kind'] == 'test':
+                product = dict(product)
+
+                subtotal = product.get(
+                    'subtotal', product.get('price')
+                )
+
+                test_product = {
+                    'name': product['name'],
+                    'kind': 'test',
+                    'subtotal': float(subtotal),
+                    'total': float(
+                        product.get('total', subtotal)
+                    )
+                }
+
     finally:
         conn.close()
+
     public_products = {
-        item['code']: {'name': item['name'], 'kind': item['kind'],
-                       'subtotal': item['subtotal'], 'total': item['total']}
+        item['code']: {
+            'name': item['name'],
+            'kind': item['kind'],
+            'subtotal': item['subtotal'],
+            'total': item['total']
+        }
         for item in products
     }
+
+    if is_owner and test_product:
+        public_products['payment-test'] = test_product
+
     return render_template(
-        'shop.html', products=products, pickup_locations=pickup_locations,
+        'shop.html',
+        products=products,
+        pickup_locations=pickup_locations,
+        test_product=test_product,
+        is_owner=is_owner,
         csrf_token=_shop_csrf_token(),
-        products_json=json.dumps(public_products, ensure_ascii=False),
-        alert=request.args.get('error', ''))
+        products_json=json.dumps(
+            public_products,
+            ensure_ascii=False
+        ),
+        alert=request.args.get('error', '')
+    )
 
 
 @app.post('/he/shop/checkout')
