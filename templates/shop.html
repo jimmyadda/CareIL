@@ -3,16 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>רכישה | CareIL</title>
+ <title>החנות שלנו | CareIL</title>
   <meta name="description" content="רכישת ערכת רגע לנשום או רישיון שנתי למערכת CareIL.">
-  <link rel="icon" href="/static/favicon.ico">
+<link rel="icon"
+      type="image/webp"
+      href="{{ url_for('static', filename='img/new_logo.webp') }}?v=1">
 <link rel="stylesheet" href="/static/css/public-fonts.css">
 <link rel="stylesheet" href="/static/css/shop.css?v=3">
 </head>
 <body>
   <header class="shop-header">
-    <a class="brand" href="/he"><img src="/static/img/therapy-hands-logo.png" alt=""><span>CareIL</span></a>
-    <a class="back-link" href="/he">חזרה לאתר</a>
+          <a class="brand" href="/" aria-label="CareIL דף הבית">
+              <img
+                  class="brand-logo"
+                  src="{{ url_for('static', filename='img/new_logo.webp') }}?v=1"
+                  alt="CareIL"
+              >
+          </a>
+              <a class="back-link" href="/he">חזרה לאתר</a>
   </header>
   <main>
     <section class="hero">
@@ -27,10 +35,10 @@
   <img src="{{ url_for('static', filename='img/KitExample.webp') }}"
        alt="ערכת רגע לנשום באריזתה">
 </div>        <div class="product-content">
-          <span class="product-type">ערכה פיזית</span><h2>ערכת „רגע לנשום”</h2>
+          <span class="product-type">ערכה פיזית</span><h2>ערכת &quot;רגע לנשום&quot;</h2>
           <p>ערכת נשימה ומיינדפולנס הכוללת מנורת נשימה וכרטיסיות תרגול.</p>
-          <ul><li>מחיר הערכה: 159 ₪</li><li>משלוח בישראל: 35 ₪</li><li>איסוף עצמי: חינם</li></ul>
-          <div class="price-row"><strong>החל מ־159 ₪</strong><span>לפי אופן המסירה</span></div>
+          <!-- <ul><li>מחיר הערכה: 159 ₪</li><li>משלוח בישראל: 35 ₪</li><li>איסוף עצמי: חינם</li></ul> -->
+          <div class="price-row"><strong>החל מ־159 ₪</strong></div>
           <button type="button" class="buy-button" data-product="breathing-kit">לרכישת הערכה</button>
         </div>
       </article>

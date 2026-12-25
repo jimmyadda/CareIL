@@ -75,6 +75,7 @@
     .phase-dot.blue { background: #9ccfe0; }
     .phase span:last-child { font-size: .85rem; color: #53645a; }
     .card-count { color: var(--forest); margin-top: 18px; font-size: 1.1rem; font-weight: 700; }
+    .cards-example { display: block; width: 100%; height: auto; margin-top: 20px; object-fit: contain; }
     .how { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; margin-top: 22px; }
     .how article { border-top: 1px solid var(--line); padding: 18px 10px 0 4px; }
     .how h3 { font-size: 1.25rem; margin-bottom: 8px; }
@@ -126,6 +127,31 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition: none !important; }
     }
+
+    .brand {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    text-decoration: none;
+}
+
+.brand .brand-logo {
+    display: block;
+    height: 76px;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+}
+
+@media (max-width: 620px) {
+    .brand .brand-logo {
+        height: 60px;
+    }
+}
+
+
   </style>
 </head>
 <body>
@@ -133,7 +159,13 @@
 
   <header class="site-header">
     <nav class="nav" aria-label="ניווט ראשי">
-      <a href="/he" class="brand" aria-label="CareIL – עמוד הבית">CareIL</a>
+      <a href="/he" class="brand" aria-label="CareIL – עמוד הבית">
+                      <img
+                  class="brand-logo"
+                  src="{{ url_for('static', filename='img/new_logo.webp') }}?v=1"
+                  alt="CareIL"
+              >
+      </a>
       <div class="nav-links">
         <a href="/he">עמוד הבית</a>
         <a href="/breathe">תרגילי נשימה</a>
@@ -151,7 +183,7 @@
         <h1 id="kit-title">רגע לנשום</h1>
         <p class="hero-subtitle">לרוגע, ויסות ונוכחות</p>
         <p class="lead">לפעמים כל מה שצריך הוא לעצור לרגע, לנשום ולהפנות את תשומת הלב למה שקורה כאן ועכשיו.</p>
-        <p class="lead">ערכת ״רגע לנשום״ משלבת מנורת נשימה מודרכת וכרטיסיות מאוירות לתרגול נשימה ומיינדפולנס. היא מזמינה ילדים ומבוגרים ליצור רגעים של הקשבה, רוגע וחיבור בתוך שגרת היום, לבד או ביחד.</p>
+        <p class="lead">ערכת &quot;רגע לנשום&quot; משלבת מנורת נשימה מודרכת וכרטיסיות מאוירות לתרגול נשימה ומיינדפולנס. היא מזמינה ילדים ומבוגרים ליצור רגעים של הקשבה, רוגע וחיבור בתוך שגרת היום, לבד או ביחד.</p>
         <div class="actions">
           <a class="kit-btn primary" href="/he/shop">לרכישת הערכה <span aria-hidden="true">←</span></a>
           <a class="kit-btn secondary" href="#inside">מה בערכה?</a>
@@ -188,6 +220,10 @@
           <p>20 כרטיסיות מאוירות עם תרגולים פשוטים ונגישים של נשימה, קשיבות, מודעות לגוף, קרקוע ומגע מרגיע.</p>
           <p>אפשר לבחור בכל פעם כרטיס שמתאים לתחושה, למצב או לצורך שעולה באותו רגע, ולתרגל לבד או ביחד.</p>
           <p class="card-count">20 כרטיסיות בגודל 8 × 10 ס״מ</p>
+          <img class="cards-example"
+               src="{{ url_for('static', filename='img/cardsexample.png') }}"
+               alt="שלוש כרטיסיות לדוגמה מתוך ערכת הנשימה והמיינדפולנס"
+               width="2048" height="1152" loading="lazy" decoding="async">
         </article>
       </div>
     </section>
@@ -217,7 +253,7 @@
       <div>
         <h2>למי מתאימה הערכה?</h2>
         <ul>
-          <li>לילדים, לבני נוער ולמבוגרים, בהתאמה אישית.</li>
+          <li>לילדים, לבני נוער ולמבוגרים.</li>
           <li>להורים המעוניינים ליצור רגע של תרגול משותף עם ילדיהם.</li>
           <li>למטפלות, למטפלים ולצוותים חינוכיים.</li>
           <li>לכל מי שרוצה לעצור לרגע בתוך שגרת היום.</li>

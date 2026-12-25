@@ -10,7 +10,9 @@
   <meta property="og:title" content="נעים להכיר, אני קארין עדה | CareIL">
   <meta property="og:description" content="טיפול רגשי באמצעות אמנויות, קשר, הקשבה ויצירה.">
   <meta property="og:url" content="https://www.careil.net/he/Info/about">
-  <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}">
+<link rel="icon"
+      type="image/webp"
+      href="{{ url_for('static', filename='img/new_logo.webp') }}?v=1">
   <!-- Home header and footer fallback (same rules as css/home.css).
        The two shared stylesheets below take precedence when available. -->
 
@@ -251,7 +253,16 @@ a {
       .about-careil-panel { border-radius: 20px; }
       .about-actions { align-items: flex-start; flex-direction: column; }
     }
+.about-portrait-frame {
+    aspect-ratio: 1 / 1;
+}
 
+.about-portrait-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
   </style>
 </head>
 <body class="about-page">
@@ -259,11 +270,13 @@ a {
 
   <header class="site-header">
     <div class="nav-wrap">
-      <a class="brand" href="/" aria-label="CareIL דף הבית">
-        <span class="brand-mark" aria-hidden="true">✦</span>
-        <span>CareIL</span>
-      </a>
-
+          <a class="brand" href="/" aria-label="CareIL דף הבית">
+              <img
+                  class="brand-logo"
+                  src="{{ url_for('static', filename='img/new_logo.webp') }}?v=1"
+                  alt="CareIL"
+              >
+          </a>
       <nav class="desktop-nav" aria-label="ניווט ראשי">
         <a href="/#therapy">טיפול רגשי</a>
         <a href="/#product">מוצרים וכלים</a>
@@ -284,16 +297,17 @@ a {
           <p class="about-paragraph about-lead">אני מלווה ילדים, בני נוער והורים בתהליכים רגשיים, מתוך אמונה שטיפול נבנה קודם כול בתוך קשר אנושי בטוח, מכיל וקשוב.</p>
           <p class="about-paragraph">במהלך השנים עבדתי עם ילדים, הורים ואנשי צוות טיפוליים וחינוכיים במסגרות שונות. המפגש עם כל אחד ואחת לימד אותי שאין דרך טיפולית אחת שמתאימה לכולם. לכל אדם עולם פנימי ייחודי, כוחות משלו וקצב שנכון עבורו.</p>
         </div>
-        <figure class="about-portrait">
-          <div class="about-portrait-frame">
-            <div class="about-photo-placeholder" aria-hidden="true">
-              <img src="{{ url_for('static', filename='img/therapy-hands-logo.png') }}" width="76" height="76" alt="">
-              מקום לתמונה של קארין
+          <figure class="about-portrait">
+            <div class="about-portrait-frame">
+              <img
+                class="about-portrait-image"
+                src="{{ url_for('static', filename='img/karin.webp') }}"
+                alt="קארין עדה"
+                loading="lazy"
+                decoding="async"
+              >
             </div>
-            <!-- Add Karin's real portrait at static/images/about/karin-ada.webp. -->
-            <img class="about-portrait-image" src="{{ url_for('static', filename='images/about/karin-ada.webp') }}" alt="קארין עדה" width="480" height="600" decoding="async" onerror="this.hidden=true;this.style.display='none'">
-          </div>
-        </figure>
+          </figure>
       </div>
     </section>
 
@@ -329,15 +343,27 @@ a {
           </div>
         </div>
         <div class="about-careil-brand" aria-hidden="true">
-          <img src="{{ url_for('static', filename='img/therapy-hands-logo.png') }}" width="120" height="120" loading="lazy" alt="">
-          <span dir="ltr">CareIL</span>
+                    <a class="brand" href="/" aria-label="CareIL דף הבית">
+              <img
+                  class="brand-logo"
+                  src="{{ url_for('static', filename='img/new_logo.webp') }}?v=1"
+                  alt="CareIL" width="120" height="120" loading="lazy"
+              >
+          </a>
         </div>
       </div>
     </section>
   </main>
 
+
   <footer class="site-footer">
-    <a class="brand footer-brand" href="/" aria-label="CareIL דף הבית"><span class="brand-mark" aria-hidden="true">✦</span><span>CareIL</span></a>
+          <a class="brand" href="/" aria-label="CareIL דף הבית">
+              <img
+                  class="brand-logo"
+                  src="{{ url_for('static', filename='img/new_logo.webp') }}?v=1"
+                  alt="CareIL"
+              >
+          </a>
     <p>טיפול, נשימה, מיינדפולנס וכלים חכמים לניהול הקליניקה.</p>
     <p class="copyright">© CareIL</p>
   </footer>

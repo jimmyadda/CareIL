@@ -2,6 +2,7 @@ import base64
 from collections import defaultdict
 from email import encoders
 from email.mime.base import MIMEBase
+from zoneinfo import ZoneInfo
 import hmac
 import html
 import pathlib
@@ -1577,73 +1578,181 @@ def logout_page():
 def start_demo():
     flask_login.logout_user()
     session.clear()
-    demo_databases = list(pathlib.Path(db_manager.base_db_path).glob('CareIL_demo_*.db'))
+
+    demo_databases = list(
+        pathlib.Path(db_manager.base_db_path).glob('CareIL_demo_*.db')
+    )
+
     if len(demo_databases) >= 50:
         return render_template(
-            'landing.html', demo_error='The demo is busy. Please try again shortly.'
+            'landing.html',
+            demo_error='The demo is busy. Please try again shortly.',
         ), 503
+
     client_key = 'demo_' + uuid.uuid4().hex
     db_manager.create_client_database(client_key)
+
     conn = db_manager.connect_to_db(client_key)
+
     try:
         userid = 'demo-' + uuid.uuid4().hex[:10]
         salt = str(uuid.uuid4())
+
         password_hash = hashlib.pbkdf2_hmac(
-            'sha256', secrets.token_bytes(24), salt.encode('utf-8'), 10000
+            'sha256',
+            secrets.token_bytes(24),
+            salt.encode('utf-8'),
+            10000,
         ).hex()
+
         conn.execute(
             "INSERT INTO users (userid, client_key) VALUES (?, ?)",
             (userid, client_key),
         )
+
         conn.execute(
-            """INSERT INTO accounts
-               (userid, salt, password, email, name, client_key, email_verified, is_demo)
-               VALUES (?, ?, ?, ?, ?, ?, 1, 1)""",
-            (userid, salt, password_hash, 'demo@careil.net', 'Demo Therapist', client_key),
+            """
+            INSERT INTO accounts
+                (userid, salt, password, email, name, client_key,
+                 email_verified, is_demo)
+            VALUES (?, ?, ?, ?, ?, ?, 1, 1)
+            """,
+            (
+                userid,
+                salt,
+                password_hash,
+                'demo@careil.net',
+                'Demo Therapist',
+                client_key,
+            ),
         )
+
         cursor = conn.execute(
-            """INSERT INTO doctor
-               (doc_first_name, doc_last_name, doc_ph_no, doc_email, doc_address, userid)
-               VALUES (?, ?, ?, ?, ?, ?)""",
-            ('Demo', 'Therapist', '', 'demo@careil.net', 'CareIL Demo Clinic', userid),
+            """
+            INSERT INTO doctor
+                (doc_first_name, doc_last_name, doc_ph_no,
+                 doc_email, doc_address, userid)
+            VALUES (?, ?, ?, ?, ?, ?)
+            """,
+            (
+                'Demo',
+                'Therapist',
+                '',
+                'demo@careil.net',
+                'CareIL Demo Clinic',
+                userid,
+            ),
         )
+
         doctor_id = cursor.lastrowid
+
         demo_clients = [
-            ('Noa', 'Levi', '1001', '050-000-0001', 'noa@example.test', 'Haifa'),
-            ('Daniel', 'Cohen', '1002', '050-000-0002', 'daniel@example.test', 'Tel Aviv'),
-            ('Maya', 'Israel', '1003', '050-000-0003', 'maya@example.test', 'Jerusalem'),
+            (
+                'Noa', 'Levi', '1001', '050-000-0001',
+                'noa@example.test', 'Haifa',
+            ),
+            (
+                'Daniel', 'Cohen', '1002', '050-000-0002',
+                'daniel@example.test', 'Tel Aviv',
+            ),
+            (
+                'Maya', 'Israel', '1003', '050-000-0003',
+                'maya@example.test', 'Jerusalem',
+            ),
         ]
+
         patient_ids = []
+
         for first, last, insurance, phone, email, address in demo_clients:
-            patient = conn.execute(
-                """INSERT INTO patient
-                   (pat_first_name, pat_last_name, pat_insurance_no, pat_ph_no,
-                    pat_email, pat_address, client_key)
-                   VALUES (?, ?, ?, ?, ?, ?, ?)""",
-                (first, last, insurance, phone, email, address, client_key),
+            cursor = conn.execute(
+                """
+                INSERT INTO patient
+                    (pat_first_name, pat_last_name, pat_insurance_no,
+                     pat_ph_no, pat_email, pat_address, client_key)
+                VALUES (?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    first,
+                    last,
+                    insurance,
+                    phone,
+                    email,
+                    address,
+                    client_key,
+                ),
             )
-            patient_ids.append(patient.lastrowid)
-        tomorrow = (_utc_now() + datetime.timedelta(days=1)).replace(
-            hour=10, minute=0, second=0, microsecond=0
-        ).strftime('%Y-%m-%d %H:%M:%S')
-        next_week = (_utc_now() + datetime.timedelta(days=7)).replace(
-            hour=16, minute=30, second=0, microsecond=0
-        ).strftime('%Y-%m-%d %H:%M:%S')
-        conn.execute(
-            "INSERT INTO appointment (pat_id, doc_id, appointment_date) VALUES (?, ?, ?)",
-            (patient_ids[0], doctor_id, tomorrow),
+
+            patient_ids.append(cursor.lastrowid)
+
+        # Use Israel's local date, regardless of the server timezone.
+        today = datetime.datetime.now(
+            ZoneInfo('Asia/Jerusalem')
+        ).date()
+
+        demo_hours = [
+            (9, 0),
+            (10, 0),
+            (11, 0),
+            (12, 0),
+            (14, 0),
+            (15, 0),
+        ]
+
+        demo_appointments = []
+
+        for offset in range(1, 8):
+            appointment_day = today + datetime.timedelta(days=offset)
+
+            # Monday=0 ... Sunday=6. Include Sunday–Thursday.
+            if appointment_day.weekday() not in (6, 0, 1, 2, 3):
+                continue
+
+            for hour, minute in demo_hours:
+                appointment_date = datetime.datetime.combine(
+                    appointment_day,
+                    datetime.time(hour=hour, minute=minute),
+                )
+
+                patient_id = patient_ids[
+                    len(demo_appointments) % len(patient_ids)
+                ]
+
+                demo_appointments.append((
+                    patient_id,
+                    doctor_id,
+                    appointment_date.strftime('%Y-%m-%d %H:%M:%S'),
+                ))
+
+        conn.executemany(
+            """
+            INSERT INTO appointment
+                (pat_id, doc_id, appointment_date)
+            VALUES (?, ?, ?)
+            """,
+            demo_appointments,
         )
-        conn.execute(
-            "INSERT INTO appointment (pat_id, doc_id, appointment_date) VALUES (?, ?, ?)",
-            (patient_ids[1], doctor_id, next_week),
-        )
+
         conn.commit()
+
+    except Exception:
+        conn.rollback()
+        raise
+
     finally:
         conn.close()
+
     session['client_key'] = client_key
-    user = User(userid, 'demo@careil.net', 'Demo Therapist', client_key)
+
+    user = User(
+        userid,
+        'demo@careil.net',
+        'Demo Therapist',
+        client_key,
+    )
+
     flask_login.login_user(user)
-    return redirect('/')
+
+    return redirect('/index.html?lang=he')
 
 @app.route('/robots.txt')
 def robots_txt():

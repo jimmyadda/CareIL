@@ -267,4 +267,55 @@
 
 });
   </script>
+
+
+  
+  <script>
+(() => {
+  const cards = [
+    [document.getElementById('patientcount'), 'patient'],
+    [document.getElementById('appointmentcount'), 'appointment']
+  ];
+
+  if (cards.some(([node]) => !node)) return;
+
+  cards.forEach(([node]) => {
+    node.textContent = '…';
+  });
+
+  fetch('/common', {
+    credentials: 'same-origin',
+    cache: 'no-store'
+  })
+    .then(response => {
+      if (!response.ok) {
+        throw new Error('Dashboard counts: HTTP ' + response.status);
+      }
+
+      return response.json();
+    })
+    .then(data => {
+      const valid = data && cards.every(([, key]) =>
+        Number.isInteger(data[key]) && data[key] >= 0
+      );
+
+      if (!valid) {
+        throw new Error('Invalid dashboard counts response');
+      }
+
+      cards.forEach(([node, key]) => {
+        node.textContent = String(data[key]);
+        node.removeAttribute('title');
+      });
+    })
+    .catch(error => {
+      cards.forEach(([node]) => {
+        node.textContent = '—';
+        node.title = 'Could not load counts. Please refresh.';
+      });
+
+      console.error(error);
+    });
+})();
+</script>
 </html>

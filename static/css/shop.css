@@ -144,3 +144,25 @@ dialog{padding:30px 20px}
     font-size: 13px;
     font-weight: 600;
 }
+.brand {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    text-decoration: none;
+}
+
+.brand .brand-logo {
+    display: block;
+    height: 76px;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+}
+
+@media (max-width: 620px) {
+    .brand .brand-logo {
+        height: 60px;
+    }
+}

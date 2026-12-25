@@ -6,7 +6,10 @@
   <title>CareIL | מקום לצמוח, כלים להרגיש</title>
   <meta name="description" content="מוצרים וכלים לעולם הטיפול, קבוצות, קורסים וסדנאות, ופתרונות לניהול הקליניקה. הכירו את CareIL.">
   <link rel="canonical" href="https://www.careil.net/">
-  <link rel="icon" href="/static/favicon.ico">
+<link rel="icon"
+      type="image/webp"
+      href="{{ url_for('static', filename='img/new_logo.webp') }}?v=1">
+
   <link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}?v=1">
 <link rel="stylesheet"
       href="{{ url_for('static', filename='css/home.css') }}?v=2">
@@ -25,10 +28,13 @@
 
   <header class="site-header">
     <div class="nav-wrap">
-      <a class="brand" href="/" aria-label="CareIL דף הבית">
-        <span class="brand-mark" aria-hidden="true">✦</span>
-        <span>CareIL</span>
-      </a>
+          <a class="brand" href="/" aria-label="CareIL דף הבית">
+              <img
+                  class="brand-logo"
+                  src="{{ url_for('static', filename='img/new_logo.webp') }}?v=1"
+                  alt="CareIL"
+              >
+          </a>
 
       <nav class="desktop-nav" aria-label="ניווט ראשי">
         <a href="#therapy">טיפול רגשי</a>
@@ -81,9 +87,9 @@
         <article class="choice-card choice-card-peach">
           <div class="icon-circle" aria-hidden="true">✦</div>
           <h3>אני מחפש/ת מוצרים וכלים לוויסות רגשי</h3>
-          <p class="card-emphasis">לפעמים כל מה שצריך הוא לעצור ולתת לעצמנו „רגע לנשום”.</p>
+          <p class="card-emphasis">לפעמים כל מה שצריך הוא לעצור ולתת לעצמנו &quot;רגע לנשום&quot;.</p>
           <p>ערכת נשימה ומיינדפולנס לילדים ולמבוגרים, שמאפשרת לעצור, לנשום ולתרגל ויסות רגשי בכל זמן ובכל מקום.</p>
-          <a class="text-link" href="#product">להכיר את „רגע לנשום”</a>
+          <a class="text-link" href="#product">להכיר את &quot;רגע לנשום&quot;</a>
         </article>
 
         <article class="choice-card choice-card-sand">
@@ -99,9 +105,9 @@
     <section class="product-section section" id="product" aria-labelledby="product-title">
       <div class="product-copy">
         <p class="eyebrow">המוצר שלנו</p>
-        <h2 id="product-title">לפעמים כל מה שצריך הוא לעצור ולתת לעצמנו „רגע לנשום”</h2>
+        <h2 id="product-title">לפעמים כל מה שצריך הוא לעצור ולתת לעצמנו &quot;רגע לנשום&quot;</h2>
         <p>ערכת נשימה ומיינדפולנס שמשלבת מנורת נשימה וכרטיסי תרגול ומזמינה ילדים ומבוגרים לעצור, לנשום ולתרגל ויסות רגשי בכל זמן ובכל מקום.</p>
-        <a class="button button-primary" href="{{ url_for('breathing_kit') }}" >להכיר את „רגע לנשום”</a>
+        <a class="button button-primary" href="{{ url_for('breathing_kit') }}" >להכיר את &quot;רגע לנשום&quot;</a>
       </div>
 
         <div class="breathing-visual">
@@ -132,23 +138,40 @@
       </div>
 
       <div class="dashboard-visual" aria-hidden="true">
-        <span class="dashboard-dots">•••</span>
-        <span class="dashboard-panel"></span>
-        <span class="dashboard-column dashboard-column-light"></span>
-        <span class="dashboard-column dashboard-column-dark"></span>
-        <span class="dashboard-line dashboard-line-one"></span>
-        <span class="dashboard-line dashboard-line-two"></span>
+          <img
+            class="product-image"
+            src="/static/img/app_example.webp"
+            alt="תצוגה מקדימה של האפליקציה לניהול קליניקה"
+            width="1600"
+            height="1067"
+            loading="lazy" rotate="20"
+          >
       </div>
     </section>
 
-    <section class="about-section section" id="about" aria-labelledby="about-title">
-      <div class="about-orb" aria-hidden="true"><span>♙</span></div>
-      <div class="about-copy">
-        <h2 id="about-title">נעים להכיר, אני קארין</h2>
-        <p>קארין עדה, מטפלת רגשית בעלת תואר שני בטיפול באמצעות אומנויות. CareIL נולדה מתוך העבודה עם ילדים, הורים ואנשי מקצוע ומתוך הרצון ליצור טיפול וכלים מקצועיים, אנושיים ונעימים לשימוש.</p>
-        <a class="text-link" href="{{ url_for('about_page') }}">קצת עליי ועל CareIL <span aria-hidden="true">←</span></a>
-      </div>
-    </section>
+<section class="about-section section" id="about"
+         aria-labelledby="about-title">
+
+  <div class="about-orb">
+    <img
+      src="{{ url_for('static', filename='img/karin.webp') }}"
+      alt="קארין עדה, מטפלת רגשית באמצעות אומנויות"
+      class="about-portrait-img"
+      loading="lazy"
+    >
+  </div>
+
+  <div class="about-copy">
+    <h2 id="about-title">נעים להכיר,</h2>
+
+    <p>קארין עדה, מטפלת רגשית בעלת תואר שני בטיפול באמצעות אומנויות. CareIL נולדה מתוך העבודה עם ילדים, הורים ואנשי מקצוע ומתוך הרצון ליצור טיפול וכלים מקצועיים, אנושיים ונעימים לשימוש.</p>
+
+    <a class="text-link" href="{{ url_for('about_page') }}">
+      קצת עליי ועל CareIL <span aria-hidden="true">←</span>
+    </a>
+  </div>
+
+</section>
 
     <section class="closing-section section" aria-labelledby="closing-title">
       <div class="closing-content">
@@ -160,7 +183,13 @@
   </main>
 
   <footer class="site-footer">
-    <a class="brand footer-brand" href="/" aria-label="CareIL דף הבית"><span class="brand-mark" aria-hidden="true">✦</span><span>CareIL</span></a>
+          <a class="brand" href="/" aria-label="CareIL דף הבית">
+              <img
+                  class="brand-logo"
+                  src="{{ url_for('static', filename='img/new_logo.webp') }}?v=1"
+                  alt="CareIL"
+              >
+          </a>
     <p>טיפול, נשימה, מיינדפולנס וכלים חכמים לניהול הקליניקה.</p>
     <p class="copyright">© CareIL</p>
   </footer>
