@@ -70,36 +70,51 @@
         <h2 id="fit-title">מה מתאים לי עכשיו?</h2>
       </div>
 
-      <div class="choice-grid">
-        <article class="choice-card choice-card-mint" id="therapy">
-          <div class="icon-circle" aria-hidden="true">♡</div>
-          <h3>אני מחפש/ת טיפול רגשי</h3>
-          <p>טיפול רגשי הוא מרחב בטוח ומכיל, שבו קשר, הקשבה ויצירה מאפשרים לתת מקום לרגשות ולנוע בקצב המתאים לעבר הבנה וצמיחה.</p>
-          <p class="choice-links">
-            <a href="/individual-therapy">טיפול פרטני</a>
-            <span aria-hidden="true">|</span>
-            <a href="/parent-child-therapy">טיפול הורה־ילד</a>
-            <span aria-hidden="true">|</span>
-            <a href="/Info/skillgroup/social-skills">טיפול קבוצתי</a>
-          </p>
-        </article>
+<div class="choice-grid">
 
-        <article class="choice-card choice-card-peach">
-          <div class="icon-circle" aria-hidden="true">✦</div>
-          <h3>אני מחפש/ת מוצרים וכלים לוויסות רגשי</h3>
-          <p class="card-emphasis">לפעמים כל מה שצריך הוא לעצור ולתת לעצמנו &quot;רגע לנשום&quot;.</p>
-          <p>ערכת נשימה ומיינדפולנס לילדים ולמבוגרים, שמאפשרת לעצור, לנשום ולתרגל ויסות רגשי בכל זמן ובכל מקום.</p>
-          <a class="text-link" href="#product">להכיר את &quot;רגע לנשום&quot;</a>
-        </article>
+  <article class="choice-card choice-card-mint" id="therapy">
+    <div class="icon-circle" aria-hidden="true">
+      <img src="{{ url_for('static', filename='img/therapy_icon.webp') }}"
+           width="82" height="82" alt="">
+    </div>
 
-        <article class="choice-card choice-card-sand">
-          <div class="icon-circle" aria-hidden="true">▣</div>
-          <h3>אני רוצה לנהל את הקליניקה</h3>
-          <p class="card-emphasis">פחות זמן על ניהול. יותר מקום לטיפול.</p>
-          <p>מטופלים, פגישות, תיעוד, העלאת מסמכים, תשלומים וקבלות במקום אחד נעים, ברור ומסודר.</p>
-          <a class="text-link" href="#clinic">להכיר את המערכת</a>
-        </article>
-      </div>
+    <h3>אני מחפש/ת טיפול רגשי</h3>
+    <p>טיפול רגשי הוא מרחב בטוח ומכיל, שבו קשר, הקשבה ויצירה מאפשרים לתת מקום לרגשות ולנוע בקצב המתאים לעבר הבנה וצמיחה.</p>
+
+    <p class="choice-links">
+      <a href="/individual-therapy">טיפול פרטני</a>
+      <span aria-hidden="true">|</span>
+      <a href="/parent-child-therapy">טיפול הורה־ילד</a>
+      <span aria-hidden="true">|</span>
+      <a href="/Info/skillgroup/social-skills">טיפול קבוצתי</a>
+    </p>
+  </article>
+
+  <article class="choice-card choice-card-peach">
+    <div class="icon-circle" aria-hidden="true">
+      <img src="{{ url_for('static', filename='img/kit_icon.webp') }}"
+           width="82" height="82" alt="">
+    </div>
+
+    <h3>אני מחפש/ת מוצרים וכלים לוויסות רגשי</h3>
+    <p class="card-emphasis">לפעמים כל מה שצריך הוא לעצור ולתת לעצמנו &quot;רגע לנשום&quot;.</p>
+    <p>ערכת נשימה ומיינדפולנס לילדים ולמבוגרים, שמאפשרת לעצור, לנשום ולתרגל ויסות רגשי בכל זמן ובכל מקום.</p>
+    <a class="text-link" href="#product">להכיר את &quot;רגע לנשום&quot;</a>
+  </article>
+
+  <article class="choice-card choice-card-sand">
+    <div class="icon-circle" aria-hidden="true">
+      <img src="{{ url_for('static', filename='img/system_icon.webp') }}"
+           width="82" height="82" alt="">
+    </div>
+
+    <h3>אני רוצה לנהל את הקליניקה</h3>
+    <p class="card-emphasis">פחות זמן על ניהול. יותר מקום לטיפול.</p>
+    <p>מטופלים, פגישות, תיעוד, העלאת מסמכים, תשלומים וקבלות במקום אחד נעים, ברור ומסודר.</p>
+    <a class="text-link" href="#clinic">להכיר את המערכת</a>
+  </article>
+
+</div>
     </section>
 
     <section class="product-section section" id="product" aria-labelledby="product-title">

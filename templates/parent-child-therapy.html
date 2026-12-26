@@ -107,8 +107,13 @@
   <a class="skip-link" href="#main-content">דלגו לתוכן הראשי</a>
   <header class="site-header">
     <div class="nav-wrap">
-      <a class="brand" href="/" aria-label="CareIL דף הבית"><span class="brand-mark" aria-hidden="true">✦</span><span dir="ltr">CareIL</span></a>
-      <nav class="desktop-nav" aria-label="ניווט ראשי">
+    <a class="brand" href="/" aria-label="CareIL דף הבית">
+              <img
+                  class="brand-logo"
+                  src="{{ url_for('static', filename='img/new_logo.webp') }}?v=1"
+                  alt="CareIL"
+              >
+          </a>
         <a href="/#therapy">טיפול רגשי</a>
         <a href="/#product">מוצרים וכלים</a>
         <a href="/#clinic">ניהול קליניקה</a>

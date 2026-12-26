@@ -124,6 +124,83 @@
       .group-contact-actions > a { width:100%; justify-content:center; }
       .group-table-wrap th, .group-table-wrap td { padding:12px; }
     }
+
+    /* Clinic location and group suitability questionnaire */
+    .group-location { background: var(--therapy-mint); text-align: center; }
+    .group-location .therapy-article { max-width: 760px; }
+    .group-location p { max-width: 690px; margin-inline: auto; }
+    .group-form { display: grid; gap: 17px; margin-top: 26px; text-align: start; }
+    .group-form[hidden] { display: none; }
+    .group-field { display: grid; gap: 7px; min-width: 0; }
+    .group-form label, .group-form legend { color: var(--therapy-forest); font-size: 16px; font-weight: 600; }
+    .group-form .group-optional { font-weight: 400; color: var(--therapy-muted); font-size: 14px; }
+    .group-form input:not([type="radio"]):not([type="checkbox"]), .group-form textarea {
+      display: block; width: 100%; min-width: 0; min-height: 46px; padding: 10px 14px;
+      border: 1px solid #d9dfd5; border-radius: 14px; background: #fffefa;
+      color: var(--therapy-ink); font: inherit; font-size: 16px; box-shadow: none;
+    }
+    .group-form input::placeholder, .group-form textarea::placeholder { color: #78827b; }
+    .group-form input[type="tel"] { direction: ltr; text-align: left; }
+    .group-form textarea { min-height: 112px; resize: vertical; line-height: 1.6; }
+    .group-gender { border: 0; padding: 0; margin: 0; min-width: 0; }
+    .group-gender legend { margin-bottom: 8px; }
+    .group-choices { display: flex; flex-wrap: wrap; gap: 12px 25px; }
+    .group-choices label { display: inline-flex; gap: 8px; align-items: center; font-weight: 400; }
+    .group-form input[type="radio"], .group-form input[type="checkbox"] { accent-color: var(--therapy-forest); width: 19px; height: 19px; margin: 0; flex-shrink: 0; }
+    .group-form .group-consent { display: flex; align-items: flex-start; gap: 10px; color: var(--therapy-muted); font-weight: 400; line-height: 1.65; }
+    .group-consent input { margin-top: 4px !important; }
+    .group-form .group-form-note { font-size: 13px; line-height: 1.6; margin: 0; color: var(--therapy-muted); }
+    .group-form .group-submit { width: 100%; min-height: 49px; padding: 11px 20px; border: 0; border-radius: 14px; background: #52755c; color: #fff !important; font: inherit; font-weight: 700; cursor: pointer; }
+    .group-form .group-submit:hover { background: var(--therapy-forest); }
+    .group-form .group-error { color: #9a3d2e; font-size: 14px; margin: 0; }
+    .group-form .group-error[hidden] { display: none; }
+    .group-contact-actions { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--therapy-line); }
+
+    /* Group photographs — separate, responsive content sections */
+    .therapy-page .group-photo-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+      gap: clamp(30px, 5vw, 68px);
+      align-items: center;
+    }
+    .therapy-page .group-photo-layout > * { min-width: 0; }
+    .therapy-page .group-photo {
+      margin: 0;
+      width: 100%;
+      max-width: 100%;
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 16px 38px rgba(39,64,45,.12);
+      background: var(--therapy-paper);
+    }
+    .therapy-page .group-photo img {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 3;
+      object-fit: contain;
+      border-radius: inherit;
+    }
+    .therapy-page .group-photo-copy { width: 100%; max-width: none; margin: 0; }
+    .therapy-page .group-photo-copy h2 { text-align: start; }
+    .group-hero .group-hero-layout .therapy-hero-copy { text-align: start; margin: 0; }
+    .group-hero .group-hero-layout .therapy-lead { margin-inline: 0; }
+    .group-hero-layout .group-facts { justify-content: flex-start; }
+    .group-photo-layout-reverse > .group-photo-copy { grid-column: 2; grid-row: 1; }
+    .group-photo-layout-reverse > .group-photo { grid-column: 1; grid-row: 1; }
+    .group-photo-copy .group-checklist { grid-template-columns: 1fr; }
+    .group-photo-copy .group-checklist li { padding-block: 11px; }
+    .group-photo-copy .group-checklist li::before { top: 12px; }
+    @media (max-width: 760px) {
+      .therapy-page .group-photo-layout { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+      .group-photo-layout-reverse > .group-photo-copy,
+      .group-photo-layout-reverse > .group-photo { grid-column: auto; grid-row: auto; }
+      .group-hero .group-hero-layout .therapy-hero-copy,
+      .therapy-page .group-photo-copy h2 { text-align: center; }
+      .group-hero-layout .group-facts { justify-content: center; }
+      .therapy-page .group-photo { border-radius: 20px; }
+    }
   </style>
 </head>
 <body>
@@ -151,13 +228,18 @@
         <nav class="group-crumbs" aria-label="מיקום באתר">
           <a href="/">בית</a><span aria-hidden="true">/</span><a href="/he/Info/skillgroup">הקבוצות שלנו</a><span aria-hidden="true">/</span><span aria-current="page">מיומנויות חברתיות</span>
         </nav>
-        <div class="therapy-hero-copy">
-          <p class="therapy-eyebrow">קבוצה טיפולית לילדים</p>
-          <h1 id="group-title">קבוצות לפיתוח מיומנויות חברתיות</h1>
-          <p class="therapy-lead">מרחב טיפולי, יצירתי ותומך שבו ילדים יכולים להתנסות בקשרים חברתיים, להכיר את עצמם בתוך קבוצה ולפתח ביטחון ותחושת שייכות.</p>
-          <p>המפגשים משלבים שיחה, משחק, יצירה ועבודה עם בובות. דרך החוויה המשותפת הילדים מתרגלים מיומנויות חברתיות בזמן אמת, בליווי רגיש ומותאם של מנחות הקבוצה.</p>
-          <ul class="group-facts"><li>12 מפגשים קבוצתיים</li><li>60 דקות למפגש</li><li>כשלושה חודשים</li></ul>
-          <a class="therapy-hero-contact" href="#contact">לשיחה ולבדיקת התאמה</a>
+        <div class="group-photo-layout group-hero-layout">
+          <div class="therapy-hero-copy">
+            <p class="therapy-eyebrow">קבוצה טיפולית לילדים</p>
+            <h1 id="group-title">קבוצות לפיתוח מיומנויות חברתיות</h1>
+            <p class="therapy-lead">מרחב טיפולי, יצירתי ותומך שבו ילדים יכולים להתנסות בקשרים חברתיים, להכיר את עצמם בתוך קבוצה ולפתח ביטחון ותחושת שייכות.</p>
+            <p>המפגשים משלבים שיחה, משחק, יצירה ועבודה עם בובות. דרך החוויה המשותפת הילדים מתרגלים מיומנויות חברתיות בזמן אמת, בליווי רגיש ומותאם של מנחות הקבוצה.</p>
+            <ul class="group-facts"><li>12 מפגשים קבוצתיים</li><li>60 דקות למפגש</li><li>כשלושה חודשים</li></ul>
+            <a class="therapy-hero-contact" href="#contact">לשיחה ולבדיקת התאמה</a>
+          </div>
+          <figure class="group-photo">
+            <img src="{{ url_for('static', filename='img/group1.webp') }}" alt="ילדים מתנסים במשחק תנועה קבוצתי עם חישוקים וקונוסים" width="2048" height="1536" fetchpriority="high" decoding="async">
+          </figure>
         </div>
       </div>
     </section>
@@ -168,29 +250,39 @@
       </div>
     </section>
     <section class="therapy-section group-skills" aria-labelledby="group-skills">
-      <div class="therapy-wrap therapy-article">
-        <h2 id="group-skills">מה מתרגלים בקבוצה?</h2>
-        <p>במהלך המפגשים נעבוד על:</p>
-        <ul class="group-checklist">
-        <li>יצירת קשר והשתלבות בקבוצה</li>
-        <li>שיתוף פעולה והקשבה לאחר</li>
-        <li>הבעת רגשות, צרכים ורצונות</li>
-        <li>גמישות מחשבתית והתמודדות עם שינויים</li>
-        <li>אמפתיה והבנת נקודת המבט של האחר</li>
-        <li>התמודדות עם אי־הסכמות ומצבים חברתיים</li>
-        <li>ויסות רגשי בתוך קשר</li>
-        <li>חיזוק הביטחון ותחושת המסוגלות</li>
-      </ul>
-        <p class="group-highlight"><strong>המטרה היא שההתנסויות והכלים שנרכשים בקבוצה יוכלו ללוות את הילדים גם בגן, בבית הספר ובמפגשים חברתיים נוספים.</strong></p>
+      <div class="therapy-wrap group-photo-layout group-photo-layout-reverse">
+        <div class="therapy-article group-photo-copy">
+          <h2 id="group-skills">מה מתרגלים בקבוצה?</h2>
+          <p>במהלך המפגשים נעבוד על:</p>
+          <ul class="group-checklist">
+          <li>יצירת קשר והשתלבות בקבוצה</li>
+          <li>שיתוף פעולה והקשבה לאחר</li>
+          <li>הבעת רגשות, צרכים ורצונות</li>
+          <li>גמישות מחשבתית והתמודדות עם שינויים</li>
+          <li>אמפתיה והבנת נקודת המבט של האחר</li>
+          <li>התמודדות עם קונפליקטים ומצבים חברתיים</li>
+          <li>ויסות רגשי בתוך קשר</li>
+          <li>חיזוק הביטחון ותחושת המסוגלות</li>
+        </ul>
+          <p class="group-highlight"><strong>המטרה היא שההתנסויות והכלים שנרכשים בקבוצה יוכלו ללוות את הילדים גם בגן, בבית הספר ובמפגשים חברתיים נוספים.</strong></p>
+        </div>
+          <figure class="group-photo">
+            <img src="{{ url_for('static', filename='img/group3.webp') }}" alt="ילדים משחקים יחד ובונים מבנה מחלקים צבעוניים" width="1152" height="864" loading="lazy" decoding="async">
+          </figure>
       </div>
     </section>
     <section class="therapy-section therapy-role group-audience" aria-labelledby="group-audience">
-      <div class="therapy-wrap therapy-article">
-        <h2 id="group-audience">למי הקבוצה מתאימה?</h2>
-        <p>הקבוצה עשויה להתאים לילדים שחווים קושי ביצירת קשרים או בהשתלבות חברתית, מתקשים למצוא את מקומם בקבוצת השווים, חווים בדידות או חוסר ביטחון במצבים חברתיים, או זקוקים לחיזוק בתחום הוויסות הרגשי והתקשורת הבין־אישית.</p><p class="group-highlight"><strong>ההתאמה לקבוצה נבחנת באופן אישי, מתוך התייחסות לחוזקות, לצרכים ולשלב ההתפתחותי של כל ילד וילדה.</strong></p>
+      <div class="therapy-wrap group-photo-layout">
+        <div class="therapy-article group-photo-copy">
+          <h2 id="group-audience">למי הקבוצה מתאימה?</h2>
+          <p>הקבוצה עשויה להתאים לילדים שחווים קושי ביצירת קשרים או בהשתלבות חברתית, מתקשים למצוא את מקומם בקבוצת השווים, חווים בדידות או חוסר ביטחון במצבים חברתיים, או זקוקים לחיזוק בתחום הוויסות הרגשי והתקשורת הבין־אישית.</p><p class="group-highlight"><strong>ההתאמה לקבוצה נבחנת באופן אישי, מתוך התייחסות לחוזקות, לצרכים ולשלב ההתפתחותי של כל ילד וילדה.</strong></p>
+        </div>
+          <figure class="group-photo">
+            <img src="{{ url_for('static', filename='img/group2.webp') }}" alt="בני נוער משתתפים בשיחה ומשחק קלפים סביב שולחן" width="2048" height="1536" loading="lazy" decoding="async">
+          </figure>
       </div>
     </section>
-    <section class="therapy-section group-puppet" aria-labelledby="group-puppet">
+<!--     <section class="therapy-section group-puppet" aria-labelledby="group-puppet">
       <div class="therapy-wrap therapy-article">
         <h2 id="group-puppet">הבובה ככלי טיפולי</h2>
         <p>הבובות משמשות ככלי טיפולי המאפשר לילדים תהליך רגשי מותאם.</p>
@@ -210,7 +302,7 @@
     </div>
         <p class="group-team-note">החיבור שבין הטיפול הרגשי לאמנות הבובות מעניק לילדים חוויה יצירתית, משחררת ומשמעותית המשלבת עומק טיפולי עם חדוות משחק.</p>
       </div>
-    </section>
+    </section> -->
     <section class="therapy-section therapy-role" aria-labelledby="group-process">
       <div class="therapy-wrap">
         <h2 id="group-process" style="text-align:center">מבנה התהליך</h2>
@@ -220,6 +312,12 @@
       <article class="group-card"><h3>המחזור הקבוצתי</h3><p>12 מפגשים קבוצתיים שבועיים, בני 60 דקות</p></article>
       <article class="group-card"><h3>פגישת סיכום אישית עם ההורים</h3><p>בסיום התהליך מתקיימת פגישה עם ההורים, ובה משתפים בתהליך, בהתקדמות ובהמלצות להמשך.</p></article>
     </div>
+      </div>
+    </section>
+    <section class="therapy-section group-location" aria-labelledby="group-location-title">
+      <div class="therapy-wrap therapy-article">
+        <h2 id="group-location-title">איפה מתקיים הטיפול?</h2>
+        <p>המפגשים מתקיימים אחת לשבוע בקליניקה בעתלית, במרחב נעים, בטוח ומזמין, המאפשר ביטוי רגשי באמצעות משחק, יצירה והתנסות בחומרים מגוונים.</p>
       </div>
     </section>
     <section class="therapy-section" aria-labelledby="group-cost">
@@ -250,8 +348,47 @@
     <section class="therapy-section therapy-contact" id="contact" aria-labelledby="contact-title">
       <div class="therapy-wrap">
         <div class="therapy-form-panel">
-          <h2 id="contact-title">נשמח להכיר</h2>
-          <p>אשמח לשוחח, לענות על שאלות ולבדוק יחד התאמה לקבוצה.</p><p><strong>קארין עדה</strong></p>
+          <h2 id="contact-title">בואו נבדוק התאמה לקבוצה</h2>
+          <p>נשמח להכיר אתכם מעט, לשמוע על ילדכם ולבחון יחד איזו קבוצה עשויה להתאים לצרכיו.</p>
+
+          <form class="group-form" id="group-fit-form" method="post" action="#contact" hidden>
+            <div class="group-field">
+              <label for="group-parent-name">שם ההורה</label>
+              <input id="group-parent-name" name="parent_name" type="text" autocomplete="name" maxlength="100" placeholder="שם מלא" required>
+            </div>
+            <div class="group-field">
+              <label for="group-phone">מספר טלפון לחזרה</label>
+              <input id="group-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" placeholder="מספר הטלפון שלכם" required>
+            </div>
+            <div class="group-field">
+              <label for="group-child-name">שם הילד/ה <span class="group-optional">(לא חובה)</span></label>
+              <input id="group-child-name" name="child_name" type="text" maxlength="60" placeholder="שם פרטי בלבד">
+            </div>
+            <fieldset class="group-gender">
+              <legend>בן / בת <span class="group-optional">(לא חובה)</span></legend>
+              <div class="group-choices">
+                <label><input type="radio" name="child_gender" value="בן"> בן</label>
+                <label><input type="radio" name="child_gender" value="בת"> בת</label>
+              </div>
+            </fieldset>
+            <div class="group-field">
+              <label for="group-age">גיל הילד/ה</label>
+              <input id="group-age" name="child_age" type="number" inputmode="numeric" min="1" max="18" step="1" placeholder="גיל" required>
+            </div>
+            <div class="group-field">
+              <label for="group-needs">מה הייתם רוצים לחזק אצל ילדכם? <span class="group-optional">(לא חובה)</span></label>
+              <textarea id="group-needs" name="needs" maxlength="450" placeholder="נשמח שתשתפו בכמה מילים על האתגרים, הצרכים או הקשיים שבגללם אתם מתעניינים בקבוצה."></textarea>
+            </div>
+            <p class="group-form-note">לשמירה על פרטיות ילדכם, אין צורך לציין אבחנות, שם משפחה או פרטים רפואיים. אפשר להרחיב בשיחת ההיכרות.</p>
+            <label class="group-consent">
+              <input type="checkbox" name="consent" required>
+              <span>אני מאשר/ת יצירת קשר לצורך מענה לפנייה ומבין/ה שהמשך השליחה ייפתח בוואטסאפ.</span>
+            </label>
+            <button class="group-submit" type="submit">אשמח לשיחת היכרות</button>
+            <p class="group-form-note">ייפתח נוסח הודעה עם הפרטים בוואטסאפ; ניתן לבדוק ולערוך אותו לפני השליחה. השארת הפרטים אינה מחייבת הרשמה לקבוצה.</p>
+            <p class="group-error" id="group-form-error" role="alert" hidden></p>
+          </form>
+          <noscript><p>ניתן לפנות ישירות בטלפון או בוואטסאפ באמצעות הקישורים למטה.</p></noscript>
           <div class="group-contact-actions"><a class="therapy-hero-contact" href="tel:+972509127180">לשיחה <bdi>050-9127180</bdi></a><a class="group-contact-link" href="https://wa.me/972509127180?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A4%D7%A8%D7%98%D7%99%D7%9D%20%D7%A2%D7%9C%20%D7%A7%D7%91%D7%95%D7%A6%D7%AA%20%D7%94%D7%9E%D7%99%D7%95%D7%9E%D7%A0%D7%95%D7%99%D7%95%D7%AA%20%D7%94%D7%97%D7%91%D7%A8%D7%AA%D7%99%D7%95%D7%AA">אפשר גם בוואטסאפ</a></div>
         </div>
       </div>
@@ -274,5 +411,39 @@
       <a href="mailto:support@careil.net">יצירת קשר</a>
     </nav>
   </footer>
+  <script>
+    (() => {
+      const form = document.getElementById('group-fit-form');
+      const error = document.getElementById('group-form-error');
+      if (!form || !error) return;
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        error.hidden = true;
+        if (!form.reportValidity()) return;
+        const data = new FormData(form);
+        const value = (name) => String(data.get(name) || '').trim();
+        const name = value('parent_name');
+        const phone = value('phone');
+        if (!name || !/^\+?[0-9 ()-]+$/.test(phone) || phone.replace(/\D/g, '').length < 7 || phone.replace(/\D/g, '').length > 15) {
+          error.textContent = 'אנא מלאו שם ומספר טלפון תקין.';
+          error.hidden = false;
+          return;
+        }
+
+        const lines = [
+          'שלום קארין, אשמח לשיחת היכרות ולבדיקת התאמה לקבוצת מיומנויות חברתיות.',
+          'שם ההורה: ' + name,
+          'טלפון לחזרה: ' + phone
+        ];
+        if (value('child_name')) lines.push('שם פרטי של הילד/ה: ' + value('child_name'));
+        if (value('child_gender')) lines.push('בן / בת: ' + value('child_gender'));
+        lines.push('גיל הילד/ה: ' + value('child_age'));
+        if (value('needs')) lines.push('מה נרצה לחזק: ' + value('needs'));
+
+        window.location.assign('https://wa.me/972509127180?text=' + encodeURIComponent(lines.join('\n')));
+      });
+      form.hidden = false;
+    })();
+  </script>
 </body>
 </html>

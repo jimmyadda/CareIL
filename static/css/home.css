@@ -724,3 +724,75 @@ h3 {
         height: 60px;
     }
 }
+
+.choice-card .icon-circle {
+    width: 82px;
+    height: 82px;
+    border-radius: 50%;
+    overflow: hidden;
+    padding: 0;
+    background: transparent;
+    flex-shrink: 0;
+}
+
+.choice-card .icon-circle img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+@media (max-width: 620px) {
+    .choice-card .icon-circle {
+        width: 72px;
+        height: 72px;
+    }
+}
+
+.choice-card .icon-circle {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 82px !important;
+    height: 82px !important;
+    padding: 0;
+    border-radius: 50%;
+    overflow: hidden;
+    background: transparent;
+}
+
+.choice-card .icon-circle img {
+    position: static !important;
+    display: block;
+    width: 82px !important;
+    height: 82px !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.choice-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    align-items: stretch;
+}
+
+.choice-grid > .choice-card {
+    text-align: center;
+    min-width: 0;
+}
+
+.choice-grid .icon-circle {
+    margin-inline: auto;
+    margin-bottom: 22px;
+}
+
+@media (max-width: 900px) {
+    .choice-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -117,14 +117,52 @@
       .therapy-facts li { font-size: 14px; padding: 8px 13px; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+    /* Two original photographs, each in its own section. */
+    .therapy-hero-image::before { border-radius: 28px; }
+    .therapy-hero-image img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: auto;
+      object-fit: contain;
+      object-position: center;
+      border-radius: 28px;
+    }
+    .therapy-explanation-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(240px, 340px);
+      gap: clamp(28px, 5vw, 64px);
+      align-items: center;
+    }
+    .therapy-explanation-copy { width: 100%; max-width: none; }
+    .therapy-explanation-copy h2 { text-align: right; }
+    .therapy-explanation-image { width: 100%; max-width: 340px; margin: 0; justify-self: center; }
+    .therapy-explanation-image img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 24px;
+      box-shadow: 0 14px 38px rgba(23,75,53,.10);
+    }
+    @media (max-width: 760px) {
+      .therapy-explanation-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+      .therapy-explanation-copy h2 { text-align: center; }
+      .therapy-explanation-image { width: min(100%, 300px); }
+      .therapy-hero-image img { border-radius: 22px; }
+    }
   </style>
 </head>
 <body>
   <a class="skip-link" href="#main-content">דלגו לתוכן הראשי</a>
   <header class="site-header">
     <div class="nav-wrap">
-      <a class="brand" href="/" aria-label="CareIL דף הבית"><span class="brand-mark" aria-hidden="true">✦</span><span dir="ltr">CareIL</span></a>
-      <nav class="desktop-nav" aria-label="ניווט ראשי">
+          <a class="brand" href="/" aria-label="CareIL דף הבית">
+              <img
+                  class="brand-logo"
+                  src="{{ url_for('static', filename='img/new_logo.webp') }}?v=1"
+                  alt="CareIL"
+              >
+          </a>      <nav class="desktop-nav" aria-label="ניווט ראשי">
         <a href="/#therapy">טיפול רגשי</a>
         <a href="/#product">מוצרים וכלים</a>
         <a href="/#clinic">ניהול קליניקה</a>
@@ -148,13 +186,14 @@
           </ul>
         </div>
         <figure class="therapy-hero-image">
-          <img src="{{ url_for('static', filename='img/individual-therapy.webp') }}" alt="ילד ומטפלת יוצרים יחד בצבעים על קנבס במרחב טיפולי" width="1400" height="789" fetchpriority="high" decoding="async">
+          <img src="{{ url_for('static', filename='img/PARTANI4.webp') }}" alt="ילד ומטפלת יוצרים יחד בצבעים על קנבס במרחב טיפולי" width="1344" height="756" fetchpriority="high" decoding="async">
         </figure>
       </div>
     </section>
 
     <section class="therapy-section therapy-explanation" aria-labelledby="explanation-title">
-      <div class="therapy-wrap therapy-article">
+      <div class="therapy-wrap therapy-explanation-grid">
+        <div class="therapy-article therapy-explanation-copy">
         <h2 id="explanation-title">מהו טיפול רגשי פרטני באמצעות אומנויות?</h2>
         <p>טיפול רגשי פרטני הוא תהליך המתקיים בתוך קשר טיפולי בטוח, יציב ומכיל. הוא מעניק לילדים ולבני נוער מרחב להתבונן בעולמם הפנימי, לבטא רגשות וחוויות, להבין טוב יותר את הקשיים שמעסיקים אותם ולגלות את הכוחות ודרכי ההתמודדות העומדים לרשותם.</p>
         <p>בטיפול באמצעות אומנויות, היצירה היא חלק מרכזי מהתהליך הטיפולי. צבע, חומר, דימוי, משחק ומילים יוצרים יחד שפה רחבה וגמישה, המאפשרת לבטא גם חוויות שקשה להגדיר או להסביר באופן מילולי. תהליך היצירה מעניק לחוויה הפנימית צורה ונראות, ומאפשר להתקרב אליה בהדרגה, להתבונן בה ולעבד אותה בתוך הקשר הטיפולי.</p>
@@ -164,6 +203,10 @@
           <span><span aria-hidden="true">▦&nbsp;</span> מפגש אחת לשבוע</span>
           <span><span aria-hidden="true">◷&nbsp;</span> 45 דקות</span>
         </div>
+        </div>
+        <figure class="therapy-explanation-image">
+          <img src="{{ url_for('static', filename='img/PARTANI3.webp') }}" alt="ילדה ומטפלת משחקות יחד בדמויות ובחיות במרחב הטיפולי" width="756" height="1344" loading="lazy" decoding="async">
+        </figure>
       </div>
     </section>
 
@@ -175,8 +218,8 @@
           <li><span class="therapy-check" aria-hidden="true">✓</span><span>חרדה, פחדים, דאגות או תחושת הצפה</span></li>
           <li><span class="therapy-check" aria-hidden="true">✓</span><span>קושי בוויסות רגשי, תסכול או קושי בהתמודדות עם כעס</span></li>
           <li><span class="therapy-check" aria-hidden="true">✓</span><span>קשיים חברתיים, בדידות או תחושת חוסר שייכות</span></li>
-          <li><span class="therapy-check" aria-hidden="true">✓</span><span>דימוי עצמי נמוך, חוסר ביטחון או שאלות זהות</span></li>
-          <li><span class="therapy-check" aria-hidden="true">✓</span><span>שינויים, מעברים, משברים או קושי במסגרת החינוכית</span></li>
+          <li><span class="therapy-check" aria-hidden="true">✓</span><span>דימוי עצמי נמוך, חוסר ביטחון </span></li>
+          <li><span class="therapy-check" aria-hidden="true">✓</span><span>שינויים, מעברים, משברים  במסגרת החינוכית</span></li>
           <li><span class="therapy-check" aria-hidden="true">✓</span><span>צורך במרחב אישי לביטוי ולעיבוד רגשי</span></li>
         </ul>
         <div class="therapy-inclusion">הטיפול מתאים גם לילדים ולבני נוער על הרצף האוטיסטי, הזקוקים למרחב רגשי מותאם, קשוב ומכיל.</div>
