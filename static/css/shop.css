@@ -166,3 +166,35 @@ dialog{padding:30px 20px}
         height: 60px;
     }
 }
+.whatsapp-plan-feature {
+    color: #258653;
+    font-weight: 600;
+}
+
+.whatsapp-plan-box {
+    background: #f0f8f3;
+    border: 1px solid #cde5d6;
+    border-radius: 12px;
+    padding: 15px;
+    margin: 16px 0;
+    text-align: right;
+}
+
+.whatsapp-plan-box strong {
+    color: #258653;
+}
+
+.whatsapp-plan-box ul {
+    padding-inline-start: 20px;
+    margin: 10px 0;
+    line-height: 1.8;
+}
+
+.whatsapp-plan-box small,
+.whatsapp-plan-note {
+    display: block;
+    color: #718078;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 10px;
+}

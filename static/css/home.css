@@ -796,3 +796,38 @@ h3 {
         grid-template-columns: 1fr;
     }
 }
+
+.whatsapp-feature {
+    background: #f0f8f3;
+    border: 1px solid #cde5d6;
+    border-radius: 16px;
+    padding: 20px;
+    margin: 20px 0;
+    text-align: right;
+}
+
+.whatsapp-feature-label {
+    display: inline-block;
+    background: #dcefe3;
+    color: #327451;
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.whatsapp-feature h3 {
+    margin: 12px 0 8px;
+    color: #245b43;
+    font-size: 1.15rem;
+}
+
+.whatsapp-feature p {
+    margin: 0 0 10px;
+    line-height: 1.7;
+}
+
+.whatsapp-feature small {
+    color: #64756b;
+    font-size: 0.8rem;
+}
